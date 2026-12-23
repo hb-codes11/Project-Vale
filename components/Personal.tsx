@@ -14,7 +14,7 @@ export function NameForm({ name, save }: { name: string | null; save: (name: str
       {first && <h1>Welcome to Vale.</h1>}
       <label htmlFor="name">{first ? 'What should we call you?' : 'Your name'}</label>
       <div className="entry">
-        <input id="name" name="name" placeholder="Your name" maxLength={32}
+        <input id="name" name="name" autoComplete="given-name" placeholder="Your name…" maxLength={32}
           required={first} pattern={first ? '.*\\S.*' : undefined} defaultValue={name ?? ''} />
         <button>{first ? 'Continue' : 'Save'}</button>
       </div>
@@ -32,7 +32,9 @@ export function Tasks({ day, expanded = false }: { day: string; expanded?: boole
     : tasks;
   return (
     <section className={expanded ? "daily workspace" : "daily"} aria-labelledby="task-title">
-      <h2 id="task-title">{expanded ? 'Today’s tasks' : 'What are your tasks today?'}</h2>
+      <h2 id="task-title">{expanded ? 'Today’s tasks' : 'Today’s focus'}
+        {!expanded && tasks.length > 0 && <small>{tasks.filter(task => task.completed).length} / {tasks.length}</small>}
+      </h2>
       <form className="entry" onSubmit={event => {
         event.preventDefault();
         const form = event.currentTarget;
@@ -42,7 +44,7 @@ export function Tasks({ day, expanded = false }: { day: string; expanded?: boole
         if (filter === 'Done') setFilter('All');
         form.reset();
       }}>
-        <input name="task" aria-label="New task" maxLength={160} placeholder="Add a task" required />
+        <input name="task" autoComplete="off" aria-label="New task" maxLength={160} placeholder="Add a task…" required />
         <button aria-label="Add task"><Plus size={18} /></button>
       </form>
       {expanded && <div className="filters">
@@ -62,7 +64,9 @@ export function Tasks({ day, expanded = false }: { day: string; expanded?: boole
                   ? { ...item, completed: item.completed ? null : day } : item))} />
               <span>{task.text}</span>
             </label>
-            <button aria-label={'Delete ' + task.text} onClick={() => save(tasks.filter(t => t.id !== task.id))}>
+            <button aria-label={'Delete ' + task.text} onClick={() => {
+              if (window.confirm('Delete this task?')) save(tasks.filter(t => t.id !== task.id));
+            }}>
               <X size={16} />
             </button>
           </li>

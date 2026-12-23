@@ -42,9 +42,9 @@ vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, ve
   t.y += 0.07 * offset * t.x;
   float textWidth = min(0.26 * scale * metrics.x, 0.82 * aspect) * sizes.x;
   vec2 q = t / max(0.001, textWidth) * vec2(1.0, metrics.y) + 0.5;
-  color = layer(title, q, split / max(0.001, textWidth), color);
+  if (sizes.x > 0.0) color = layer(title, q, split / max(0.001, textWidth), color);
 
-  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.59 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
+  vec2 i = (p - vec2(0.5 - offset * 0.26, sizes.x == 0.0 ? 0.5 : 0.59 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
   if (rotateImages) {
     float a = offset * 0.52;
     i = mat2(cos(a), -0.74 * sin(a), 1.35 * sin(a), cos(a)) * i;
@@ -193,13 +193,6 @@ function createRenderer(canvas, items, refresh) {
       const scale = (0.8 * side) / Math.max(image.naturalWidth, image.naturalHeight * 1.5);
       const w = image.naturalWidth * scale,
         h = image.naturalHeight * scale;
-      ctx.shadowColor = 'rgba(0,0,0,0.28)';
-      ctx.shadowBlur = side * 0.045;
-      ctx.shadowOffsetY = side * 0.024;
-      ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
-      ctx.shadowBlur = side * 0.012;
-      ctx.shadowOffsetY = side * 0.013;
-      ctx.shadowColor = 'rgba(0,0,0,0.18)';
       ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
       upload(entry.product);
       entry.ready = true;
@@ -274,6 +267,7 @@ function createRenderer(canvas, items, refresh) {
 export default function LiquidDrag({
   items = [],
   initialIndex = 0,
+  selectedIndex,
   draggable = true,
   rotateImages = false,
   keyboard = true,
@@ -342,7 +336,7 @@ export default function LiquidDrag({
     let drag = null;
     let tween = null;
     function refresh() {
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!frame && !document.hidden) frame = requestAnimationFrame(tick);
     }
     let renderer = createRenderer(canvas, slides, refresh);
     setIndex(start);
@@ -477,7 +471,30 @@ export default function LiquidDrag({
       renderer?.resetFont();
       refresh();
     }
-    controls.current = { go, refresh };
+    function select(next) {
+      if (drag || next === selected) return;
+      // Adjacent slides keep the fluid transition. Direct jumps skip intermediate logos.
+      if (at(selected + 1) === next && !tween) go(1);
+      else if (at(selected - 1) === next && !tween) go(-1);
+      else {
+        tween = null;
+        velocity = 0;
+        selected = target = position = next;
+        setIndex(next);
+        refresh();
+      }
+    }
+    function visibility() {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else {
+        last = 0;
+        refresh();
+      }
+    }
+    document.addEventListener('visibilitychange', visibility);
+    controls.current = { go, refresh, select };
     const observer = new ResizeObserver(refresh);
     observer.observe(host);
     document.fonts?.addEventListener('loadingdone', fontsReady);
@@ -490,6 +507,7 @@ export default function LiquidDrag({
     canvas.addEventListener('webglcontextrestored', restored);
     refresh();
     return () => {
+      document.removeEventListener('visibilitychange', visibility);
       controls.current = null;
       if (drag) host.style.cursor = latest.current.draggable ? 'grab' : '';
       observer.disconnect();
@@ -505,6 +523,9 @@ export default function LiquidDrag({
       renderer?.dispose();
     };
   }, [playlist, count, start]);
+  useEffect(() => {
+    if (selectedIndex != null) controls.current?.select(selectedIndex);
+  }, [selectedIndex, playlist]);
   if (!count) return null;
   const item = items[index] ?? items[start];
   const canDrag = draggable && count > 1;

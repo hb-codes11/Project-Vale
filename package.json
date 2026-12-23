@@ -1,6 +1,6 @@
 {
   "name": "project-vale",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A private, customizable new tab extension.",
   "scripts": {
     "dev": "wxt -b chrome --mv3 -c wxt.live.ts",
@@ -30,5 +30,10 @@
     "typescript": "^7.1.2",
     "wxt": "^0.21.5"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "htmlparser2": {
+      "domutils": "4.1.2"
+    }
+  }
 }

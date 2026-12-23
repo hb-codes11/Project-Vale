@@ -76,3 +76,24 @@ test('logo selection follows the HTTPS hostname only', () => {
     'http://github.com', 'https://github.com@other.com', 'invalid'])
     assert.equal(brandLogo(url), null);
 });
+
+import { shortcutImage } from '../lib/brands.ts';
+import { iconNames } from '../lib/shortcuts.ts';
+
+test('all custom shortcuts have a packaged image for the shelf, rail and carousel', () => {
+  for (const icon of iconNames) {
+    const src = shortcutImage('https://example.com/', icon);
+    assert.equal(src, '/icons/' + icon + '.svg');
+    assert.ok(existsSync(new URL('../public' + src, import.meta.url)));
+    assert.equal(shortcutImage('https://github.com/', icon), '/logos/github_light.svg');
+  }
+});
+
+import { searchShortcuts } from '../lib/shortcuts.ts';
+
+test('local shortcut search matches names and domains, preserving dock order', () => {
+  assert.deepEqual(searchShortcuts(shortcuts, ' GIT '), [shortcuts[0]]);
+  assert.deepEqual(searchShortcuts(shortcuts, 'google.com'), shortcuts.slice(3, 5));
+  assert.deepEqual(searchShortcuts(shortcuts, '  '), shortcuts);
+  assert.deepEqual(searchShortcuts(shortcuts, 'missing'), []);
+});

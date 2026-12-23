@@ -1,0 +1,65 @@
+/* Only the scenery loops. UI motion ends once the interaction settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .vale-page { --settle: cubic-bezier(.2,.78,.25,1); }
+  .landscape { animation: scene-in 450ms ease-out; }
+  .rail, .bottom-bar, .clock-panel, .hero > .daily, .daily li, .finder [role=option] {
+    animation: enter 250ms var(--settle);
+  }
+  .clock-time { animation: enter 340ms var(--settle); }
+  .shortcut-tile { animation: enter 320ms var(--settle) backwards; }
+  .shortcut-tile:nth-child(2) { animation-delay: 28ms; }
+  .shortcut-tile:nth-child(3) { animation-delay: 56ms; }
+  .shortcut-tile:nth-child(4) { animation-delay: 84ms; }
+  .shortcut-tile:nth-child(5) { animation-delay: 112ms; }
+  .shortcut-tile:nth-child(6) { animation-delay: 140ms; }
+  .shortcut-tile:focus-visible .tile-art { transform: translateY(-3px); }
+  .shortcut-tile:focus-visible { z-index: 1; }
+  .browse-link span { display: inline-block; animation: enter 240ms var(--settle); }
+  .browse-strip button .shortcut-mark, .identity img, .theme-toggle svg,
+  .quiet-toggle svg, .daily li input, .preference input::before,
+  .theme-picker button span, .font-chevron {
+    transition: transform 210ms var(--settle);
+  }
+  .browse-strip button[aria-pressed=true] .shortcut-mark { transform: translateY(-3px) scale(1.08); }
+  .daily li input:checked { animation: confirm-task 280ms var(--settle); }
+  .vale-page button:active { scale: .97; }
+  .vale-page button { transition: scale 130ms ease-out, opacity 160ms; }
+  dialog[open], .font-picker select::picker(select) { animation: reveal 190ms var(--settle); }
+  dialog[open]::backdrop { animation: scene-in 160ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover svg { transform: rotate(-20deg); }
+    .quiet-toggle:hover svg { transform: scale(1.15); }
+    .theme-picker button:hover span { transform: translateY(-2px); }
+  }
+  .atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .atmosphere i { position: absolute; }
+  [data-scene="forest"] .atmosphere i {
+    width: 3px; height: 3px; border-radius: 50%; background: #fffbd2;
+    box-shadow: 0 0 5px 2px #ffe48b99, 0 0 16px 4px #effe6755;
+    animation: firefly 9s ease-in-out infinite;
+  }
+  [data-scene="forest"] .atmosphere i:nth-child(odd) { animation-duration: 6.5s; animation-direction: reverse; }
+  [data-scene="cafe"] .atmosphere i {
+    width: 1px; height: 34px; background: linear-gradient(transparent,#efdfff77);
+    animation: shower 1.5s linear infinite;
+  }
+  [data-scene="cafe"] .atmosphere i:nth-child(odd) { animation-duration: 1.12s; height: 23px; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(7px); } }
+@keyframes scene-in { from { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@keyframes confirm-task { 40% { transform: scale(1.22); } }
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 16px); }
+  35% { opacity: .9; transform: translate(14px, -9px); }
+  70% { opacity: .35; transform: translate(-8px, -24px); }
+}
+@keyframes shower {
+  from { opacity: 0; transform: translate(12px,-36vh) rotate(4deg); }
+  23%, 70% { opacity: .38; }
+  to { opacity: 0; transform: translate(-24px,36vh) rotate(4deg); }
+}
+html[data-paused] :is(.vale-page, .vale-page *),
+html[data-paused] .landscape::before, html[data-paused] .landscape::after {
+  animation-play-state: paused;
+}

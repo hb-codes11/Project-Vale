@@ -21,3 +21,8 @@ export function brandLogo(href: string) {
     return file ? '/logos/' + file + '.svg' : null;
   } catch { return null; }
 }
+
+// LiquidDrag needs a local image URL for its WebGL texture.
+export function shortcutImage(href: string, icon: import('./shortcuts').Shortcut['icon']) {
+  return brandLogo(href) ?? '/icons/' + icon + '.svg';
+}

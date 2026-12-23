@@ -39,10 +39,10 @@ test('dashboard settings accept only boolean values', () => {
   assert.deepEqual(parseDashboard('{"greeting":false}'), { ...defaults, greeting: false });
 });
 
-import { themes } from '../lib/dashboard.ts';
+import { themes, nextTheme } from '../lib/dashboard.ts';
 
-test('only ASCII Horizon and Desert Sun remain, with ASCII as the fallback', () => {
-  assert.deepEqual(themes.map(t => t.id), ['ascii', 'dusk']);
+test('theme preferences retain ASCII as the fallback', () => {
+  assert.deepEqual(themes.map(t => t.id), ['ascii', 'dusk', 'forest', 'cafe']);
   assert.equal(parseDashboard(null).theme, 'ascii');
   for (const theme of ['twilight', 'aurora', 'bloom', 'orbit', 'ink']) {
     assert.deepEqual(parseDashboard(JSON.stringify({ theme, hints: false })), { ...defaults, theme: 'ascii', hints: false });
@@ -53,4 +53,13 @@ test('only ASCII Horizon and Desert Sun remain, with ASCII as the fallback', () 
   for (const raw of ['{"compact":true}', '{"compact":true,"theme":"invalid"}']) {
     assert.deepEqual(parseDashboard(raw), { ...defaults, compact: true });
   }
+});
+
+test('theme switch visits each scene and wraps around', () => {
+  let id = defaults.theme;
+  for (const theme of themes) {
+    assert.equal(id, theme.id);
+    id = nextTheme(id);
+  }
+  assert.equal(id, defaults.theme);
 });

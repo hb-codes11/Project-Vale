@@ -1,14 +1,14 @@
 import { Notes } from '../../components/Notes';
 import { lazy, Suspense } from 'react';
-import { Sidebar, type View } from '../../components/Sidebar';
+import { Navigation, type View } from '../../components/Navigation';
 import { readOrder, saveOrder, watchOrder } from '../../lib/shortcutStorage';
 import { NameForm, Tasks } from '../../components/Personal';
 import { useClock } from '../../hooks/useClock';
 import { useLocalValue } from '../../hooks/useLocalValue';
 import { localDay, parseName } from '../../lib/personal';
 import { useEffect, useState } from 'react';
-import { resolveTheme, readDashboard, saveDashboard, dashboardKey, type Dashboard } from '../../lib/dashboard';
-import { ShieldCheck } from 'lucide-react';
+import { nextTheme, resolveTheme, readDashboard, saveDashboard, dashboardKey, type Dashboard } from '../../lib/dashboard';
+import { Maximize2, Minimize2, Palette, ShieldCheck } from 'lucide-react';
 import { Clock } from '../../components/Clock';
 import { Settings } from '../../components/Settings';
 import { ShortcutShelf } from '../../components/ShortcutShelf';
@@ -20,6 +20,12 @@ const Browse = lazy(() => import('../../components/Browse'));
 
 export function App() {
   const now = useClock();
+  useEffect(() => {
+    const sync = () => document.documentElement.toggleAttribute('data-paused', document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
   const [name, saveName, nameError] = useLocalValue('vale:name:v1', parseName);
   const clock = useClockFont();
   const [view, select] = useState<View>('Home');
@@ -36,6 +42,16 @@ export function App() {
     setOrderError(!saveOrder(next));
   }
   const [prefs, setPrefs] = useState(readDashboard);
+  const illustrated = prefs.theme === 'forest' || prefs.theme === 'cafe';
+  const [quiet, setQuiet] = useState(false);
+  useEffect(() => {
+    if (!quiet) return;
+    const exit = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setQuiet(false);
+    };
+    window.addEventListener('keydown', exit);
+    return () => window.removeEventListener('keydown', exit);
+  }, [quiet]);
   const [unsaved, setUnsaved] = useState(false);
 
   useEffect(() => {
@@ -55,18 +71,29 @@ export function App() {
   }
 
   return (
-    <main className="vale-page" data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
-      <div className="landscape" aria-hidden="true">
+    <main className="vale-page" data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
+      <div key={prefs.theme} className="landscape" aria-hidden="true">
+        {illustrated && <div className="atmosphere">
+          {Array.from({ length: prefs.theme === 'forest' ? 12 : 32 }, (_, i) => (
+            <i key={i} style={{
+              left: ((i * 37 + 5) % 100) + '%',
+              top: ((i * 53 + 9) % 94) + '%',
+              animationDelay: -(i * 0.73) + 's',
+            }} />
+          ))}
+        </div>}
         {prefs.theme === 'ascii' && (
           <Suspense fallback={null}>
             <GradientASCII colors={horizonColors} shape="horizon"
-              characters=" =+xX0S8#@" cellSize={18} density={0.8} dpr={1} />
+              characters=" =+xX0S8#@" cellSize={18} density={0.8} dpr={1}
+              speed={0.34} flicker={0.035} mouseInteraction={false}
+              clickEffect="none" intro={false} />
           </Suspense>
         )}
       </div>
       <div className="landscape-shade" aria-hidden="true" />
 
-      <Sidebar view={view} select={select} name={name} items={items} />
+      {!quiet && <Navigation view={view} select={select} />}
 
       {view === 'Tasks' ? <Tasks day={localDay(now)} expanded /> :
         view === 'Notes' ? <Notes /> :
@@ -76,25 +103,34 @@ export function App() {
         </Suspense>
       ) : (
       <div className="hero">
-        <Clock now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />
-        {!settings && (name === null
+        <Clock key={String(quiet)} minimal={illustrated} now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />
+        {!settings && !quiet && (name === null
           ? <section className="daily"><NameForm name={name} save={saveName} /></section>
-          : <Tasks day={localDay(now)} />)}
+          : !illustrated && <Tasks day={localDay(now)} />)}
         {settings && <Settings profile={<NameForm key={name} name={name ?? ''} save={saveName} />} {...clock} prefs={prefs} update={update} />}
       </div>
 
       )}
-      {view === 'Home' && <ShortcutShelf hints={prefs.hints} shortcuts={items} commit={commit} />}
+      {view === 'Home' && !quiet && <ShortcutShelf hints={prefs.hints} shortcuts={items} commit={commit} />}
       {orderError && <p role="alert">Could not save shortcuts in this browser.</p>}
       {nameError && <p role="alert">Could not save your name.</p>}
       {unsaved && <p role="alert">Changes apply to this tab only. Could not save settings.</p>}
 
       <footer className="bottom-bar">
-        <span>{resolveTheme(prefs.theme).name}</span>
-        <span className="privacy-label">
+        {!quiet && <button className="theme-toggle" title="Switch theme"
+          onClick={() => update({ ...prefs, theme: nextTheme(prefs.theme) })}>
+          <Palette size={15} aria-hidden="true" />{resolveTheme(prefs.theme).name}
+        </button>}
+        {illustrated && view === 'Home' ? (
+          <button className="quiet-toggle" title={quiet ? 'Show controls (Esc)' : 'Clock only'}
+            aria-label={quiet ? 'Show controls' : 'Clock only'} aria-pressed={quiet}
+            onClick={() => setQuiet(value => !value)}>
+            {quiet ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+          </button>
+        ) : <span className="privacy-label">
           <ShieldCheck size={15} strokeWidth={1.8} aria-hidden="true" />
           Local &amp; private
-        </span>
+        </span>}
       </footer>
     </main>
   );

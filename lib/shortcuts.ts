@@ -95,3 +95,10 @@ export function parseShelf(raw: string): Shortcut[] | null {
     return items;
   } catch { return null; }
 }
+
+export function searchShortcuts(items: readonly Shortcut[], query: string) {
+  const term = query.trim().toLowerCase();
+  if (!term) return items;
+  return items.filter(item => item.name.toLowerCase().includes(term) ||
+    new URL(item.url).hostname.includes(term));
+}

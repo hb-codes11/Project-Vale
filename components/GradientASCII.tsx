@@ -597,7 +597,8 @@ const GradientASCII = ({
       return rgb;
     };
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = motion.matches;
     const view = { width: 1, height: 1, ratio: 1 };
     const ramp = new Float32Array(MAX_COLORS * 3);
     const clickData = new Float32Array(MAX_CLICKS * 4);
@@ -886,7 +887,22 @@ const GradientASCII = ({
       wake();
     };
 
+    const onMotion = () => {
+      reduce = motion.matches;
+      if (reduce) {
+        introClock = 1;
+        clicks.length = trail.length = 0;
+      }
+      last = 0;
+      wake();
+    };
+    motion.addEventListener('change', onMotion);
     const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
       last = 0;
       wake();
     };
@@ -912,6 +928,7 @@ const GradientASCII = ({
       disposed = true;
       cancelAnimationFrame(raf);
       wakeRef.current = null;
+      motion.removeEventListener('change', onMotion);
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);

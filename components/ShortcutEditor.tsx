@@ -50,8 +50,8 @@ export function ShortcutEditor({ items, save }: Props) {
           save(current ? items.map(item => item.id === id ? next : item) : [...items, next]);
           dialog.current?.close();
         }}>
-          <label>Name<input name="label" required maxLength={32} defaultValue={current?.name} /></label>
-          <label>Website<input name="url" type="url" required maxLength={2048}
+          <label>Name<input name="label" autoComplete="off" required maxLength={32} defaultValue={current?.name} /></label>
+          <label>Website<input name="url" type="url" autoComplete="off" spellCheck={false} required maxLength={2048}
             placeholder="https://example.com" defaultValue={current?.url} /></label>
           <div className="choices">
             <label>Fallback icon<select name="icon" defaultValue={current?.icon}>

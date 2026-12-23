@@ -1,6 +1,8 @@
 export const themes = [
   { id: 'ascii', name: 'ASCII Horizon' },
   { id: 'dusk', name: 'Desert Sun' },
+  { id: 'forest', name: 'Forest' },
+  { id: 'cafe', name: 'Night Café' },
 ] as const;
 
 export type Theme = typeof themes[number]['id'];
@@ -38,4 +40,9 @@ export function saveDashboard(value: Dashboard) {
     localStorage.setItem(dashboardKey, JSON.stringify(value));
     return true;
   } catch { return false; }
+}
+
+export function nextTheme(id: Theme): Theme {
+  const position = themes.findIndex(theme => theme.id === id);
+  return themes[position + 1]?.id ?? themes[0].id;
 }
