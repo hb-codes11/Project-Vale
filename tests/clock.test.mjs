@@ -1,0 +1,56 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { formatClock, greeting } from '../lib/clock.ts';
+
+test('greetings follow the local hour, including boundaries', () => {
+  assert.equal(greeting(0), 'Good morning');
+  assert.equal(greeting(11), 'Good morning');
+  assert.equal(greeting(12), 'Good afternoon');
+  assert.equal(greeting(17), 'Good afternoon');
+  assert.equal(greeting(18), 'Good evening');
+  assert.equal(greeting(23), 'Good evening');
+});
+
+test('midnight and noon use 12-hour clock periods', () => {
+  assert.equal(formatClock(new Date(2026, 11, 22, 0, 5), 'en-US').time, '12:05');
+  assert.equal(formatClock(new Date(2026, 11, 22, 0, 5), 'en-US').period, 'AM');
+  assert.equal(formatClock(new Date(2026, 11, 22, 12, 5), 'en-US').period, 'PM');
+});
+
+test('date and minute formatting use local time', () => {
+  const result = formatClock(new Date(2026, 11, 22, 21, 3), 'en-US');
+  assert.equal(result.time, '09:03');
+  assert.equal(result.period, 'PM');
+  assert.equal(result.date, 'Tuesday, December 22');
+});
+
+import { defaults, parseDashboard } from '../lib/dashboard.ts';
+
+test('24-hour mode uses zero at midnight and omits the period', () => {
+  const midnight = formatClock(new Date(2026, 0, 1, 0, 5), 'en-US', true);
+  assert.equal(midnight.time, '00:05');
+  assert.equal(midnight.period, '');
+  assert.equal(formatClock(new Date(2026, 0, 1, 13, 42), 'en-US', true).time, '13:42');
+});
+
+test('dashboard settings accept only boolean values', () => {
+  assert.deepEqual(parseDashboard('broken'), defaults);
+  assert.deepEqual(parseDashboard('{"compact":"false","hints":0}'), defaults);
+  assert.deepEqual(parseDashboard('{"greeting":false}'), { ...defaults, greeting: false });
+});
+
+import { themes } from '../lib/dashboard.ts';
+
+test('only ASCII Horizon and Desert Sun remain, with ASCII as the fallback', () => {
+  assert.deepEqual(themes.map(t => t.id), ['ascii', 'dusk']);
+  assert.equal(parseDashboard(null).theme, 'ascii');
+  for (const theme of ['twilight', 'aurora', 'bloom', 'orbit', 'ink']) {
+    assert.deepEqual(parseDashboard(JSON.stringify({ theme, hints: false })), { ...defaults, theme: 'ascii', hints: false });
+  }
+  for (const { id } of themes) {
+    assert.equal(parseDashboard(JSON.stringify({ theme: id })).theme, id);
+  }
+  for (const raw of ['{"compact":true}', '{"compact":true,"theme":"invalid"}']) {
+    assert.deepEqual(parseDashboard(raw), { ...defaults, compact: true });
+  }
+});
