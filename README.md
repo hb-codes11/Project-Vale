@@ -1,24 +1,89 @@
-# Vale
+<h1 align="center">
+  <img src="public/icons/128.png" width="76" alt=""><br>
+  Vale
+</h1>
 
-A Chrome new tab with a clock, editable shortcuts, a daily task list and a scratchpad. Vale saves your data in your browser profile. No account or server required.
+<p align="center">
+  A Chrome new tab for your favorite sites, today’s tasks and the note you keep coming back to.
+</p>
 
-![Vale’s clock and shortcut dock over the Forest background](store/05-forest.png)
+<p align="center">
+  <a href="#try-vale">Install</a> ·
+  <a href="#themes">Themes</a> ·
+  <a href="#keyboard-controls">Keyboard controls</a> ·
+  <a href="#development">Development</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
 
-## Run locally
+![Vale Home with the ASCII Horizon theme, clock and shortcut dock](store/01-home.png)
 
-With Node.js 22.13+ and npm installed, run these commands in the project folder.
+Vale opens offline. Your shortcuts, notes and tasks stay in your Chrome profile and update across open Vale tabs. There’s no account to create or server to run.
+
+## Try Vale
+
+You’ll need Chrome, Git, Node.js 22.13+ and npm. To build from a fresh checkout, run the following in a terminal.
 
 ```sh
+git clone https://github.com/hb-codes11/Project-Vale.git
+cd Project-Vale
 npm ci
 npm run check
 ```
 
-Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `.output/chrome-mv3`.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select `.output/chrome-mv3` inside the project. On macOS, press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd> to show hidden folders.
+3. Open a new tab. Enter your name for a personal greeting or skip that step.
 
-Press `/` on Home or Browse to search shortcuts. On Home, focus a shortcut and use Shift + arrow keys to move it.
+Keep the build folder in place. To update an unpacked installation, rebuild in the same folder and click **Reload** on Vale’s extension card.
+
+## Make it yours
+
+**Home** opens with your clock and shortcut dock. Choose **+ Add shortcut** to save a site, or **Edit** to rename a shortcut, change its address or remove it. In **Browse**, drag through the cards to see each site’s name and domain before opening it.
+
+**Tasks** keeps unfinished work on your list overnight. Completed tasks disappear from view at local midnight. **Notes** gives you one scratchpad that saves as you type.
+
+**Settings** lets you change your greeting, clock font and 12- or 24-hour format.
+
+## Themes
+
+Vale starts with **ASCII Horizon**, shown above. Click the theme name in the footer to cycle through the other three scenes.
+
+| Forest | Night Café | Desert Sun |
+| :---: | :---: | :---: |
+| [![Forest with a centered clock](store/05-forest.png)](store/05-forest.png) | [![Night Café with a centered clock](docs/night-cafe.png)](docs/night-cafe.png) | [![Desert Sun dashboard](store/02-desert.png)](store/02-desert.png) |
+
+In **Forest** and **Night Café**, click the expand icon at the bottom right of Home to hide the dock and navigation. Press <kbd>Esc</kbd> to bring them back.
+
+## Keyboard controls
+
+| Where | Keys | Action |
+| --- | --- | --- |
+| Home or Browse | <kbd>/</kbd> or start typing | Find a shortcut by name or domain |
+| Search | <kbd>↑</kbd> <kbd>↓</kbd> then <kbd>Enter</kbd> | Choose and open a result |
+| Search | <kbd>Esc</kbd> | Close the search |
+| Home dock | Arrow keys | Move between shortcuts |
+| Home dock | <kbd>Shift</kbd> + arrow key | Move the focused shortcut |
+| Browse | <kbd>←</kbd> <kbd>→</kbd> | Switch cards |
+
+## Where your data lives
+
+The production extension requests **zero Chrome extension or host permissions**. It bundles its artwork and logos locally and has no analytics. Opening a shortcut takes you to the destination site as usual.
+
+Vale stores data as plain text in the extension’s local storage. Keep passwords and tokens out of Notes. Copy anything important before clearing storage or uninstalling Vale. [Read the privacy policy](PRIVACY.md).
+
+## Development
+
+Vale uses WXT, React, TypeScript and Tailwind CSS. Chrome loads the [new tab entry point](entrypoints/newtab/App.tsx) directly. The [components](components/) render each view, [hooks](hooks/) keep time and listen for saved changes, and [lib](lib/) handles tasks, themes and shortcut navigation.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start WXT’s live Chrome development session |
+| `npm test` | Run the Node.js tests |
+| `npm run check` | Check types, run tests, build for Chrome and verify the manifest and offline assets |
+| `npm run zip` | Package the extension for distribution |
+
+[Architecture and manual testing](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Build history](https://github.com/hb-codes11/Project-Vale/actions/workflows/ci.yml)
 
 ## Credits
 
-Vale uses WXT, React and TypeScript. GradientASCII and LiquidDrag are adapted from [React Bits](https://reactbits.dev/) under [these license terms](public/react-bits-license.txt). Site logos come from [SVGL](https://svgl.app/) and belong to their respective owners.
-
-[Privacy](PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Third-party notices](public/third-party.txt)
+GradientASCII and LiquidDrag are adapted from [React Bits](https://reactbits.dev/) under its [MIT + Commons Clause terms](public/react-bits-license.txt). [Lucide](https://lucide.dev/) supplies the interface icons. Site logos come from [SVGL](https://svgl.app/) and belong to their respective owners. See [third-party notices](public/third-party.txt).
