@@ -12,7 +12,7 @@ Vale replaces Chrome’s New Tab page with a personal dashboard for your day. Se
 • Swipe through shortcuts in Browse or choose a site from the strip.
 • Keep a daily checklist. Finished tasks leave the list at local midnight. Open tasks stay until you finish or remove them.
 • Jot down ideas in an autosaving scratchpad.
-• Choose ASCII Horizon, Desert Sun, Forest or Night Café, a clock font and a 12-hour or 24-hour display.
+• Choose Summit, ASCII Horizon, Desert Sun, Forest or Night Café, a clock font and a 12-hour or 24-hour display.
 
 The dashboard works offline. Notes, tasks, preferences and shortcuts stay in this browser profile. Vale requests no extension or website permissions and sends no analytics. Opening a shortcut takes you to that website.
 

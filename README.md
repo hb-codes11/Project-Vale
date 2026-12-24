@@ -15,7 +15,7 @@
   <a href="PRIVACY.md">Privacy</a>
 </p>
 
-![Vale Home with the ASCII Horizon theme, clock and shortcut dock](store/01-home.png)
+![Vale Home with the Summit theme, clock and shortcut dock](docs/summit.png)
 
 Vale opens offline. Your shortcuts, notes and tasks stay in your Chrome profile and update across open Vale tabs. There’s no account to create or server to run.
 
@@ -46,13 +46,15 @@ Keep the build folder in place. To update an unpacked installation, rebuild in t
 
 ## Themes
 
-Vale starts with **ASCII Horizon**, shown above. Click the theme name in the footer to cycle through the other three scenes.
+New installations start with **Summit**, a monochrome mountain scene. If you already chose a theme, Vale keeps it. Open **Settings → Theme → Summit** to switch. Choose **System** for the tall clock.
+
+Click the theme name in the footer to cycle through [ASCII Horizon](store/01-home.png) and the scenes below.
 
 | Forest | Night Café | Desert Sun |
 | :---: | :---: | :---: |
 | [![Forest with a centered clock](store/05-forest.png)](store/05-forest.png) | [![Night Café with a centered clock](docs/night-cafe.png)](docs/night-cafe.png) | [![Desert Sun dashboard](store/02-desert.png)](store/02-desert.png) |
 
-In **Forest** and **Night Café**, click the expand icon at the bottom right of Home to hide the dock and navigation. Press <kbd>Esc</kbd> to bring them back.
+In **Summit**, **Forest** and **Night Café**, click the expand icon at the bottom right of Home to hide the dock and navigation. Press <kbd>Esc</kbd> to bring them back.
 
 ## Keyboard controls
 
