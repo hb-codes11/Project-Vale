@@ -104,10 +104,9 @@ export function App() {
         </Suspense>
       ) : (
       <div className="hero">
-        <Clock key={String(quiet)} minimal={illustrated} now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />
-        {!settings && !quiet && (name === null
-          ? <section className="daily"><NameForm name={name} save={saveName} /></section>
-          : !illustrated && <Tasks day={localDay(now)} />)}
+        <Clock key={String(quiet)} minimal now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />
+        {!settings && !quiet && name === null &&
+          <section className="daily"><NameForm name={name} save={saveName} /></section>}
         {settings && <Settings profile={<NameForm key={name} name={name ?? ''} save={saveName} />} {...clock} prefs={prefs} update={update} />}
       </div>
 
@@ -122,7 +121,11 @@ export function App() {
           onClick={() => update({ ...prefs, theme: nextTheme(prefs.theme) })}>
           <Palette size={15} aria-hidden="true" />{resolveTheme(prefs.theme).name}
         </button>}
-        {illustrated && view === 'Home' ? (
+        {!illustrated && view === 'Home' && !quiet && name !== null && <>
+          <button popoverTarget="focus">Today’s focus</button>
+          <div id="focus" popover="auto"><Tasks day={localDay(now)} /></div>
+        </>}
+        {view === 'Home' ? (
           <button className="quiet-toggle" title={quiet ? 'Show controls (Esc)' : 'Clock only'}
             aria-label={quiet ? 'Show controls' : 'Clock only'} aria-pressed={quiet}
             onClick={() => setQuiet(value => !value)}>

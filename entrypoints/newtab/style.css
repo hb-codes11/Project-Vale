@@ -593,41 +593,9 @@ dialog { overscroll-behavior: contain; }
   background: linear-gradient(#05071380,transparent 25%,transparent 56%,#0407149e),
     radial-gradient(ellipse at center,#070c1761, #070c1710 70%);
 }
-[data-illustrated=true][data-settings=false] .hero {
-  flex-direction: column; justify-content: center; gap: 20px;
-}
-[data-illustrated=true] .clock-panel {
-  text-align: center; display: flex; align-items: center; flex-direction: column;
-  padding: 0; max-width: 100%; color: white; text-shadow: 0 3px 24px #0005;
-}
-[data-illustrated=true] .clock-greeting {
-  order: -1; font-size: clamp(18px, 2vw, 30px); line-height: 1.25; font-weight: 550;
-  margin: 0 0 6px; letter-spacing: -.034em; color: white;
-}
-[data-illustrated=true] .clock-date { font-size: clamp(14px, 1.35vw, 19px); color: #ffffffe6; }
-[data-illustrated=true] .clock-time {
-  position: relative; font-size: clamp(60px, min(19vw, 21vh), 210px); line-height: 1;
-  letter-spacing: -.048em; font-weight: 750; font-variant-numeric: proportional-nums;
-  color: white; padding-right: .055em; margin-top: 9px;
-}
-[data-illustrated=true][data-compact=true] .clock-time { font-size: clamp(46px, min(12vw, 13vh), 128px); }
-[data-illustrated=true] .clock-period { position: absolute; left: 103%; bottom: 14%; white-space: nowrap; text-transform: uppercase; color: white; font-size: .13em; }
-[data-illustrated=true][data-settings=true] .clock-time { font-size: min(12vw, 15vh); }
-[data-illustrated=true] .hero > .daily { width: min(360px, 100%); }
-[data-illustrated=true] .shelf { width: min(100%, 660px); margin-bottom: 0; }
-[data-illustrated=true] .shelf-heading { margin: 0 0 10px; padding: 0 14px; }
-[data-illustrated=true] .shelf .key-hint { visibility: hidden; }
-[data-illustrated=true] .shelf:focus-within .key-hint { visibility: visible; }
-[data-illustrated=true] .tile-art { width: min(100%, 60px); --logo-size: 27px; border-radius: 17px; }
-[data-illustrated=true] .tile-label { font-size: 12px; text-shadow: 0 1px 6px #000; color: white; }
 .quiet-toggle { width: 42px; height: 42px; display: grid; place-items: center; color: white; border-radius: 50%; }
 .quiet-toggle:hover { background: #ffffff20; }
 .vale-page[data-quiet=true] { grid-template-rows: 1fr; }
 [data-quiet=true] .bottom-bar { position: fixed; right: 4vw; bottom: 18px; }
 [data-quiet=true] .quiet-toggle { opacity: .55; }
 [data-quiet=true] .quiet-toggle:is(:hover,:focus-visible) { opacity: 1; }
-@media (max-width: 760px) {
-  [data-illustrated=true] .shelf-heading { padding: 0; }
-  [data-illustrated=true][data-settings=true] .clock-time { font-size: 16vw; }
-  [data-illustrated=true] .clock-period { font-size: max(12px, .13em); }
-}

@@ -1,0 +1,123 @@
+/* One layout for all scenes. Size the clock against both available axes. */
+.vale-page[data-view="Home"] {
+  --digits: clamp(54px, min(26vw, 19svh), 196px);
+  --clock-ink: white;
+  --clock-shadow: 0 2px 20px #0006;
+  --clock-weight: 520;
+  gap: clamp(10px, 2svh, 24px);
+  padding-block: clamp(12px, 2.5svh, 32px) clamp(10px, 2svh, 24px);
+}
+.vale-page[data-view="Home"][data-compact=true] { --digits: clamp(46px, min(20vw, 13svh), 130px); }
+[data-view="Home"] .hero {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+[data-view="Home"] .clock-panel {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  padding: 0 0 max(9svh, 32svh - 185px);
+  color: var(--clock-ink);
+  text-align: center;
+  text-shadow: var(--clock-shadow);
+}
+[data-view="Home"] .clock-panel .clock-time {
+  position: relative;
+  grid-row: 2;
+  font-size: var(--digits);
+  line-height: 1;
+  font-weight: var(--clock-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  padding-right: .055em;
+  margin: .03em 0;
+  white-space: nowrap;
+  color: inherit;
+}
+[data-view="Home"][data-font="mono"] .clock-time { font-size: calc(var(--digits) * .9); }
+[data-view="Home"] .clock-period {
+  position: absolute;
+  left: 103%;
+  bottom: 15%;
+  text-transform: uppercase;
+  font-size: clamp(12px, .13em, 23px);
+  letter-spacing: .01em;
+  font-weight: 550;
+  color: inherit;
+}
+[data-view="Home"] .clock-date, [data-view="Home"] .clock-greeting {
+  color: inherit;
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  font-size: clamp(15px, 2.2svh, 22px);
+  font-weight: 500;
+}
+[data-view="Home"] .clock-greeting {
+  font-size: clamp(14px, 1.9svh, 19px);
+  font-weight: 420;
+  max-width: 88vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-view="Home"] .hero:has(.daily) .clock-panel { padding: 0; }
+[data-view="Home"] .hero:has(.daily) .clock-time { font-size: min(var(--digits), 12svh); }
+[data-view="Home"] .hero > .daily { width: min(360px, 100%); padding: 16px 22px 10px; }
+[data-view="Home"] .shelf {
+  width: min(100%, 710px);
+  margin: 0;
+  padding: 8px clamp(12px, 1.4vw, 24px) 15px;
+  border-radius: 28px;
+  border: 1px solid #ffffff24;
+  background: linear-gradient(145deg, #ffffff0c, #ffffff03), #0a0a0b66;
+  backdrop-filter: blur(22px) saturate(120%);
+  box-shadow: inset 0 1px #ffffff0c, 0 8px 32px #0002;
+}
+[data-view="Home"] .shelf-heading { margin: 0 0 9px; padding: 0 9px; flex-wrap: nowrap; }
+[data-view="Home"] .shelf .key-hint { visibility: hidden; font-size: 11px; }
+[data-view="Home"] .shelf:has(.shortcut-tile:focus-visible) .key-hint { visibility: visible; }
+[data-view="Home"] :is(.find-trigger,.editor > button) { font-size: 13px; color: #eee; }
+[data-view="Home"] .tile-art {
+  width: min(100%, clamp(48px, 7.8svh, 64px));
+  --logo-size: clamp(23px, 3.6svh, 31px);
+  border-radius: 28%;
+}
+[data-view="Home"] .tile-label { color: #fff; font-size: 13px; font-weight: 480; }
+[data-view="Home"] .shortcut-tile { gap: 7px; }
+[data-scene="dusk"][data-view="Home"] .landscape::before { left: 77%; top: 39%; }
+[data-view="Home"] #focus { background: transparent; border: none; margin: auto; color: white; }
+#focus .daily { width: min(90vw, 390px); background-color: var(--night); }
+#focus::backdrop { background: #0005; }
+.theme-picker > div { grid-template-columns: repeat(3, minmax(0,1fr)); }
+[data-settings=true] .clock-time { font-size: min(10vw, 16svh); white-space: nowrap; }
+[data-quiet=true] .clock-panel { padding-bottom: 30svh; }
+@media (max-width: 760px) {
+  [data-view="Home"] .shelf-heading { padding: 0; }
+  [data-view="Home"] .shelf .key-hint { display: none; }
+  [data-view="Home"] .clock-panel { padding-bottom: 5svh; }
+  [data-view="Home"] .tile-label { font-size: 12px; }
+  [data-view="Home"] .shelf { max-width: 380px; }
+  [data-view="Home"] .tile-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  [data-view="Home"] .tile-art { width: 48px; --logo-size: 23px; }
+  [data-view="Home"] .bottom-bar { gap: 6px; }
+  [data-settings=true] .clock-time { font-size: 16vw; }
+  [data-quiet=true] .clock-panel { padding-bottom: 32svh; }
+}
+
+@media (max-width: 760px) {
+  [data-scene="dusk"][data-view="Home"] .landscape::before {
+    left: 87%;
+    top: 51%;
+    width: 12vmin;
+  }
+}
+@media (max-width: 360px) {
+  [data-view="Home"] .shelf-heading { flex-wrap: wrap; }
+  [data-view="Home"] .shelf-heading .editor { gap: 4px; }
+  [data-view="Home"] :is(.find-trigger,.editor > button) { font-size: 12px; }
+}
