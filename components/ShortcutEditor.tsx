@@ -62,7 +62,7 @@ export function ShortcutEditor({ items, save }: Props) {
               {themes.map(theme => <option key={theme}>{theme}</option>)}
             </select></label>
           </div>
-          <p className="logo-note">Supported sites use their logo automatically.</p>
+          <p className="logo-note">Vale uses the site icon when available. If it’s missing, visit the site once and open a new tab.</p>
           {error && <p role="alert">{error}</p>}
           <div className="actions">
             {current && <button type="button" onClick={() => {

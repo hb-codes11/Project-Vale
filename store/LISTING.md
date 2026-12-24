@@ -14,7 +14,7 @@ Vale replaces Chrome’s New Tab page with a personal dashboard for your day. Se
 • Jot down ideas in an autosaving scratchpad.
 • Choose Summit, ASCII Horizon, Desert Sun, Forest or Night Café, a clock font and a 12-hour or 24-hour display.
 
-The dashboard works offline. Notes, tasks, preferences and shortcuts stay in this browser profile. Vale requests no extension or website permissions and sends no analytics. Opening a shortcut takes you to that website.
+The dashboard works offline. Notes, tasks, preferences and shortcuts stay in this browser profile. Vale uses Chrome’s site icons for custom shortcuts and sends no analytics. Opening a shortcut takes you to that website.
 
 ## Submission fields
 
@@ -22,9 +22,9 @@ Suggested category — Productivity / Workflow & Planning. Language — English.
 
 Single purpose — Replace Chrome’s New Tab page with a local dashboard for accessing user-selected sites and organizing daily tasks and notes.
 
-Permissions — No extension, optional or host permissions. The manifest overrides only the new-tab page.
+Permissions — The favicon permission lets Vale display Chrome’s cached icons for user-added shortcuts without packaged logos. No host or optional permissions. The manifest overrides only the new-tab page.
 
-Remote code — None. All executable JavaScript, CSS, WebGL shaders and images ship in the extension.
+Remote code — None. All executable JavaScript, CSS, WebGL shaders and artwork ship in the extension. Chrome supplies cached site icons.
 
 Data handling — Local-only storage for an optional name, shortcut URLs and labels, preferences, user-authored notes and tasks. No transmission to Vale or analytics providers. Search matches saved shortcuts on the device. Review the dashboard certifications against PRIVACY.md before signing.
 

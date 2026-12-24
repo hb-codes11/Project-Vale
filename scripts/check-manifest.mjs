@@ -4,15 +4,16 @@ const path = new URL('../.output/chrome-mv3/manifest.json', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(path, 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.chrome_url_overrides?.newtab, 'newtab.html');
-assert.equal(manifest.permissions?.length ?? 0, 0);
+assert.deepEqual(manifest.permissions, ['favicon']);
 assert.equal(manifest.host_permissions?.length ?? 0, 0);
 assert.equal(manifest.optional_permissions?.length ?? 0, 0);
 assert.equal(manifest.optional_host_permissions?.length ?? 0, 0);
 assert.equal(manifest.content_scripts?.length ?? 0, 0);
 assert.equal(manifest.background, undefined);
 assert.match(manifest.content_security_policy.extension_pages, /connect-src 'none'/);
+assert.match(manifest.content_security_policy.extension_pages, /img-src 'self';/);
 assert.match(manifest.content_security_policy.extension_pages, /script-src 'self'/);
-console.log('Manifest V3, new-tab override, zero permissions, and offline CSP verified.');
+console.log('Manifest V3, new-tab override, favicon-only permission, and offline CSP verified.');
 
 const page = new URL('newtab.html', path);
 const html = fs.readFileSync(page, 'utf8');

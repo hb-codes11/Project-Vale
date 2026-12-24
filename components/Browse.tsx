@@ -1,7 +1,7 @@
 import { ShortcutSearch } from './ShortcutSearch';
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { shortcutImage } from '../lib/brands';
+import { ShortcutImages } from '../hooks/useShortcutImages';
 import type { Shortcut } from '../lib/shortcuts';
 import { ShortcutMark } from './ShortcutMark';
 import LiquidDrag from './LiquidDrag.jsx';
@@ -12,6 +12,7 @@ const colors = {
 };
 
 export default function Browse({ items }: { items: readonly Shortcut[] }) {
+  const shortcutImage = useContext(ShortcutImages);
   const [index, setIndex] = useState(0);
   const active = items[index];
   const strip = useRef<HTMLDivElement>(null);

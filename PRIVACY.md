@@ -1,10 +1,10 @@
 # Privacy in Vale v1
 
-The production extension requests no extension or host permissions. It requires no account and has no analytics, content scripts or background worker. Code, fonts supplied by the device, graphics and logos work offline.
+The production extension requests only the `favicon` permission and no host permissions. It requires no account and has no analytics, content scripts or background worker. Code, fonts supplied by the device, graphics and logos work offline.
 
 Vale uses localStorage in the extension origin for your optional name, clock and theme preferences, shortcut names and URLs, tasks and notes. Values are plain text. Avoid storing passwords, private tokens or sensitive links. Tabs of the same installation share updates. Simultaneous edits can overwrite one another.
 
-Following a shortcut opens the destination website, which receives a normal browser request and applies its own privacy practices. Vale does not fetch remote favicons.
+Following a shortcut opens the destination website, which receives a normal browser request and applies its own privacy practices. For shortcuts without a bundled logo, Vale looks up the site icon through Chrome’s local favicon endpoint. It passes only the HTTPS origin, excluding the path, query and fragment. Vale sends no shortcut information to external icon providers. If Chrome has no icon, Vale displays the selected fallback.
 
 Edit or delete entries in the dashboard. Clearing the extension’s local storage resets Vale and removes saved content. Completed tasks are hidden after local midnight and pruned on the next task edit. Copy important text elsewhere before uninstalling.
 

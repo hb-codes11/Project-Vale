@@ -119,3 +119,13 @@ test('the editor does not guess domains or rewrite other protocols', () => {
     assert.equal(normalizeWebsite(input), null, input);
   }
 });
+
+import { faviconPage } from '../lib/brands.ts';
+
+test('favicon lookups use only the site origin and skip packaged or unsafe links', () => {
+  assert.equal(faviconPage('https://claude.ai/chat/private?token=secret#page'), 'https://claude.ai/');
+  assert.equal(faviconPage('https://docs.example.org:8443/a'), 'https://docs.example.org:8443/');
+  for (const url of ['https://github.com/repo', 'http://example.com', 'https://user@example.com', 'bad']) {
+    assert.equal(faviconPage(url), null);
+  }
+});

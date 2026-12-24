@@ -1,3 +1,4 @@
+import { ShortcutImages, useShortcutImages } from '../../hooks/useShortcutImages';
 import { Notes } from '../../components/Notes';
 import { lazy, Suspense } from 'react';
 import { Navigation, type View } from '../../components/Navigation';
@@ -31,6 +32,7 @@ export function App() {
   const [view, select] = useState<View>('Home');
   const settings = view === 'Settings';
   const [items, setItems] = useState(readOrder);
+  const resolveImage = useShortcutImages(items);
   const [orderError, setOrderError] = useState(false);
   useEffect(() => watchOrder(() => {
     setItems(readOrder());
@@ -72,6 +74,7 @@ export function App() {
   }
 
   return (
+    <ShortcutImages value={resolveImage}>
     <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
       <div key={prefs.theme} className="landscape" aria-hidden="true">
         {illustrated && !summit && <div className="atmosphere">
@@ -137,5 +140,6 @@ export function App() {
         </span>}
       </footer>
     </main>
+    </ShortcutImages>
   );
 }

@@ -71,7 +71,7 @@ On **ASCII Horizon** and **Desert Sun**, open **Today’s focus** in the footer 
 
 ## Where your data lives
 
-The production extension requests **zero Chrome extension or host permissions**. It bundles its artwork and logos locally and has no analytics. Opening a shortcut takes you to the destination site as usual.
+Vale requests only Chrome’s `favicon` permission. For shortcuts without a bundled logo, Vale asks Chrome for the site icon. If you see your fallback icon, visit the site once and open a fresh tab. Some sites do not provide an icon. Vale requests no host access and uses no analytics. Opening a shortcut takes you to the destination site as usual.
 
 Vale stores data as plain text in the extension’s local storage. Keep passwords and tokens out of Notes. Copy anything important before clearing storage or uninstalling Vale. [Read the privacy policy](PRIVACY.md).
 

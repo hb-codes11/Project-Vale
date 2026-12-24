@@ -26,3 +26,15 @@ export function brandLogo(href: string) {
 export function shortcutImage(href: string, icon: import('./shortcuts').Shortcut['icon']) {
   return brandLogo(href) ?? '/icons/' + icon + '.svg';
 }
+
+// Share one lookup per site. Never include paths, query strings or fragments.
+export function faviconPage(href: string): string | null {
+  if (brandLogo(href)) return null;
+  try {
+    const url = new URL(href);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    return url.origin + '/';
+  } catch {
+    return null;
+  }
+}
