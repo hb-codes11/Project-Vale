@@ -27,6 +27,15 @@ export function safeShortcutUrl(raw: string): string | null {
   }
 }
 
+// Only the editor accepts shorthand. Stored destinations must already be HTTPS.
+export function normalizeWebsite(input: string): string | null {
+  const value = input.trim();
+  if (/^https:\/\//i.test(value)) return safeShortcutUrl(value);
+  const host = value.split(/[/?#]/, 1)[0] ?? '';
+  if (!/^[^\s:@\\.]+(?:\.[^\s:@\\.]+)+(?::\d+)?$/.test(host)) return null;
+  return safeShortcutUrl('https://' + value);
+}
+
 export function nextShortcutIndex(index: number, count: number, columns: number, key: string): number {
   if (count <= 0 || index < 0 || index >= count) return index;
   const width = Math.max(1, columns);

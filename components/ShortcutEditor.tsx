@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { iconNames, themes, safeShortcutUrl, type Shortcut } from '../lib/shortcuts';
+import { iconNames, themes, normalizeWebsite, type Shortcut } from '../lib/shortcuts';
 
 type Props = {
   items: readonly Shortcut[];
@@ -39,11 +39,11 @@ export function ShortcutEditor({ items, save }: Props) {
           event.preventDefault();
           const fields = new FormData(event.currentTarget);
           const name = String(fields.get('label')).trim();
-          const url = safeShortcutUrl(String(fields.get('url')).trim());
+          const url = normalizeWebsite(String(fields.get('url')));
           const icon = iconNames.find(value => value === fields.get('icon'));
           const theme = themes.find(value => value === fields.get('theme'));
           if (!name || !url || !icon || !theme) {
-            setError('Enter a name and an HTTPS link without a username or password.');
+            setError('Enter a name and a domain like claude.ai or an HTTPS link without login details.');
             return;
           }
           const next = { id: current?.id ?? crypto.randomUUID(), name, url, icon, theme };
@@ -51,8 +51,9 @@ export function ShortcutEditor({ items, save }: Props) {
           dialog.current?.close();
         }}>
           <label>Name<input name="label" autoComplete="off" required maxLength={32} defaultValue={current?.name} /></label>
-          <label>Website<input name="url" type="url" autoComplete="off" spellCheck={false} required maxLength={2048}
-            placeholder="https://example.com" defaultValue={current?.url} /></label>
+          <label>Website<input name="url" type="text" inputMode="url" autoCapitalize="none" aria-describedby="website-help" autoComplete="off" spellCheck={false} required maxLength={2048}
+            placeholder="claude.ai" defaultValue={current?.url} /></label>
+          <p id="website-help" className="logo-note">Type a domain and Vale adds https:// automatically.</p>
           <div className="choices">
             <label>Fallback icon<select name="icon" defaultValue={current?.icon}>
               {iconNames.map(icon => <option key={icon}>{icon}</option>)}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nextShortcutIndex, safeShortcutUrl, shortcuts, restoreOrder, swapTiles } from '../lib/shortcuts.ts';
+import { normalizeWebsite, nextShortcutIndex, safeShortcutUrl, shortcuts, restoreOrder, swapTiles } from '../lib/shortcuts.ts';
 import { parseClockFont } from '../lib/appearance.ts';
 
 test('every default shortcut has a unique id and a valid HTTPS destination', () => {
@@ -103,4 +103,19 @@ test('YouTube Music has a distinct local mark', () => {
   assert.equal(src, '/logos/youtube-music.svg');
   assert.notEqual(src, brandLogo('https://youtube.com/'));
   assert.ok(existsSync(new URL('../public' + src, import.meta.url)));
+});
+
+test('the editor accepts bare domains and keeps paths, ports and full HTTPS links', () => {
+  assert.equal(normalizeWebsite(' Claude.AI '), 'https://claude.ai/');
+  assert.equal(normalizeWebsite('music.youtube.com:8443/watch?v=42#song'), 'https://music.youtube.com:8443/watch?v=42#song');
+  assert.equal(normalizeWebsite('https://example.com/a'), 'https://example.com/a');
+  assert.equal(safeShortcutUrl('claude.ai'), null);
+});
+
+test('the editor does not guess domains or rewrite other protocols', () => {
+  for (const input of ['', 'claude', 'not a.domain', '//example.com', 'http://example.com',
+    'javascript:alert(1)', 'data:text/plain,a.b', 'file:///example.com', 'user@example.com',
+    'https://user:pass@example.com', 'a..b', 'example.com/' + 'a'.repeat(2040)]) {
+    assert.equal(normalizeWebsite(input), null, input);
+  }
 });
