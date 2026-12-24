@@ -97,3 +97,10 @@ test('local shortcut search matches names and domains, preserving dock order', (
   assert.deepEqual(searchShortcuts(shortcuts, '  '), shortcuts);
   assert.deepEqual(searchShortcuts(shortcuts, 'missing'), []);
 });
+
+test('YouTube Music has a distinct local mark', () => {
+  const src = brandLogo('https://music.youtube.com/');
+  assert.equal(src, '/logos/youtube-music.svg');
+  assert.notEqual(src, brandLogo('https://youtube.com/'));
+  assert.ok(existsSync(new URL('../public' + src, import.meta.url)));
+});

@@ -4,7 +4,7 @@ const logos = new Map([
   ['chatgpt.com', 'openai'],
   ['chat.openai.com', 'openai'],
   ['youtube.com', 'youtube'],
-  ['music.youtube.com', 'youtube'],
+  ['music.youtube.com', 'youtube-music'],
   ['youtu.be', 'youtube'],
   ['mail.google.com', 'gmail'],
   ['gmail.com', 'gmail'],
