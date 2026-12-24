@@ -46,7 +46,7 @@ Keep the build folder in place. To update an unpacked installation, rebuild in t
 
 ## Themes
 
-New installations start with **Summit**, a monochrome mountain scene. If you already chose a theme, Vale keeps it. Open **Settings → Theme → Summit** to switch. Choose **System** for the tall clock.
+New installations start with **Summit**, a monochrome mountain scene. If you already chose a theme, Vale keeps it. Open **Settings → Theme → Summit** to switch. Turn on **Compact clock** for smaller digits in any theme.
 
 Click the theme name in the footer to cycle through [ASCII Horizon](store/01-home.png) and the scenes below.
 
@@ -54,7 +54,9 @@ Click the theme name in the footer to cycle through [ASCII Horizon](store/01-hom
 | :---: | :---: | :---: |
 | [![Forest with a centered clock](store/05-forest.png)](store/05-forest.png) | [![Night Café with a centered clock](docs/night-cafe.png)](docs/night-cafe.png) | [![Desert Sun dashboard](store/02-desert.png)](store/02-desert.png) |
 
-In **Summit**, **Forest** and **Night Café**, click the expand icon at the bottom right of Home to hide the dock and navigation. Press <kbd>Esc</kbd> to bring them back.
+On any theme, click the expand icon at the bottom right of Home to hide the dock and navigation. Press <kbd>Esc</kbd> to bring them back.
+
+On **ASCII Horizon** and **Desert Sun**, open **Today’s focus** in the footer to add or check off tasks without leaving Home.
 
 ## Keyboard controls
 
