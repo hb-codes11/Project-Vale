@@ -1,0 +1,139 @@
+/* The same transparent ridge serves as a foreground on Home and a thumbnail in Settings. */
+[data-scene="summit"] {
+  --ridge: url('/wallpapers/summit.webp');
+  --scene: var(--ridge);
+  --glass: #161616ed;
+  --night: #101010;
+  --mist: #ddd;
+  --ice: #fff;
+  --accent: #fff;
+  --line: #ffffff30;
+}
+.theme-picker button[data-scene="summit"] span { background: var(--scene) center bottom / 100% 75% no-repeat, #eee; }
+.vale-page[data-scene="summit"] {
+  background: #101010;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+[data-scene="summit"] .landscape {
+  background: var(--ridge) center bottom / max(100%, 112svh) 68% no-repeat,
+    radial-gradient(ellipse at 50% 45%, #fff, #e4e4e4 76%);
+  animation: none;
+}
+[data-scene="summit"] .landscape-shade { background: #000b; }
+[data-scene="summit"] :is(.identity img, .browse, .shortcut-mark, .editor dialog, .finder dialog) {
+  filter: grayscale(1);
+}
+[data-scene="summit"] :is(.tile-art, .theme-toggle) { --tint: white; }
+[data-scene="summit"] .tile-art {
+  background: linear-gradient(150deg, #ffffff25, #ffffff0b);
+  border-color: #ffffff26;
+}
+[data-scene="summit"] .tile-label { font-weight: 450; letter-spacing: .005em; }
+.theme-picker > div { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+/* Keep the horizon tied to the digits even when the dock grows to several rows. */
+.vale-page[data-scene="summit"][data-view="Home"] {
+  --sky: clamp(290px, 47svh, 670px);
+  --ink: #171717;
+  overflow-x: clip;
+  background: radial-gradient(ellipse 70% var(--sky) at center var(--sky), white, #e8e8e8);
+  grid-template-rows: auto 1fr auto auto;
+}
+[data-scene="summit"][data-view="Home"] :is(.landscape, .landscape-shade) { display: none; }
+[data-scene="summit"][data-view="Home"] .rail {
+  --accent: var(--ink);
+  color: var(--ink);
+}
+[data-scene="summit"][data-view="Home"] .rail button { color: #555; text-shadow: none; }
+[data-scene="summit"][data-view="Home"] .rail button:is(:hover,[aria-pressed=true]) { color: black; }
+[data-scene="summit"][data-view="Home"] .hero {
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: max(12px, calc(var(--sky) * .32 - 94px));
+  min-height: calc(var(--sky) * 1.25 - 100px);
+}
+[data-scene="summit"][data-view="Home"] .hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: max(270px, min(93vw, calc(var(--sky) * .86))) 0 0;
+  background: linear-gradient(transparent 32%, #0009 67%, #070707 98%),
+    var(--ridge) top center / max(100%, calc(var(--sky) * 2.35)) calc(var(--sky) * 1.29) no-repeat,
+    linear-gradient(transparent calc(var(--sky) * .88), #070707 calc(var(--sky) * 1.18));
+}
+[data-scene="summit"][data-view="Home"] .clock-panel {
+  color: var(--ink);
+  text-shadow: none;
+}
+[data-scene="summit"][data-view="Home"] .clock-panel > * { color: inherit; }
+[data-scene="summit"][data-view="Home"] .clock-greeting {
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -.01em;
+  color: #555;
+  max-width: 90%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[data-scene="summit"][data-view="Home"] .clock-date {
+  font-size: clamp(16px, 2.45svh, 26px);
+  letter-spacing: -.03em;
+  font-weight: 550;
+}
+[data-scene="summit"][data-view="Home"] .clock-time {
+  margin-top: 0;
+  white-space: nowrap;
+  width: max-content;
+  font-size: min(26vw, calc(var(--sky) * .58));
+  font-weight: 400;
+}
+[data-scene="summit"][data-view="Home"][data-font="system"] .clock-time {
+  font-size: min(50vw, calc(var(--sky) * .65));
+  font-weight: 200;
+  scale: .56 1;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+[data-scene="summit"][data-view="Home"] .clock-period {
+  color: inherit;
+  bottom: 52%;
+  font-size: max(16px,.09em);
+  letter-spacing: 0;
+}
+[data-scene="summit"][data-view="Home"][data-font="system"] .clock-period { scale: 1.78 1; transform-origin: left; }
+[data-scene="summit"][data-view="Home"][data-compact=true] .clock-time { font-size: min(26vw, calc(var(--sky) * .42)); }
+[data-scene="summit"][data-view="Home"] :is(.daily,.shelf,.bottom-bar) { position: relative; z-index: 1; }
+[data-scene="summit"][data-view="Home"] .daily { margin-top: auto; }
+[data-scene="summit"][data-quiet=true] .hero { padding-top: calc(var(--sky) * .29); }
+[data-scene="summit"][data-quiet=true] .bottom-bar { position: fixed; }
+[data-scene="summit"] .shelf-heading { padding-inline: 2.5%; }
+[data-scene="summit"] :is(.find-trigger, .editor > button) { font-size: 13px; color: #eee; }
+@media (max-width: 760px) {
+  [data-scene="summit"][data-view="Home"] .hero { min-height: calc(var(--sky) - 30px); }
+  [data-scene="summit"] .shelf { max-width: 355px; }
+}
+[data-scene="summit"] .preference input { background: #555; }
+[data-scene="summit"] .preference input:checked { background: white; }
+[data-scene="summit"] .preference input:checked::before { background: #111; }
+[data-scene="summit"] .shortcut-mark img:is([src$="youtube.svg"],[src$="gmail.svg"]) {
+  filter: grayscale(1) brightness(2.8);
+}
+[data-scene="summit"] .shelf-heading { text-shadow: 0 1px 5px black; }
+[data-scene="summit"] .finder kbd { background: #ffffff12; }
+[data-scene="summit"][data-view="Home"]:has(.name-form) .clock-time {
+  font-size: min(32vw, calc(var(--sky) * .4));
+}
+[data-scene="summit"][data-view="Home"]:has(.name-form) .hero {
+  gap: 8px;
+  min-height: auto;
+  padding-top: 0;
+}
+[data-scene="summit"][data-view="Home"] .hero > .daily { padding: 16px 22px 10px; }
+@media (max-height: 780px), (max-width: 760px) {
+  .vale-page[data-scene="summit"][data-view="Home"] { gap: 12px; }
+  [data-scene="summit"][data-view="Home"] .shelf { text-shadow: 0 1px 5px black; }
+  [data-scene="summit"][data-view="Home"] .hero { padding-top: 0; }
+  [data-scene="summit"][data-quiet=true] .hero { padding-top: calc(var(--sky) * .26); }
+}

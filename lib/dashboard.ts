@@ -1,4 +1,5 @@
 export const themes = [
+  { id: 'summit', name: 'Summit' },
   { id: 'ascii', name: 'ASCII Horizon' },
   { id: 'dusk', name: 'Desert Sun' },
   { id: 'forest', name: 'Forest' },

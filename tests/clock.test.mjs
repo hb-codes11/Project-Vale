@@ -41,11 +41,11 @@ test('dashboard settings accept only boolean values', () => {
 
 import { themes, nextTheme } from '../lib/dashboard.ts';
 
-test('theme preferences retain ASCII as the fallback', () => {
-  assert.deepEqual(themes.map(t => t.id), ['ascii', 'dusk', 'forest', 'cafe']);
-  assert.equal(parseDashboard(null).theme, 'ascii');
+test('theme preferences default to Summit and preserve saved scenes', () => {
+  assert.deepEqual(themes.map(t => t.id), ['summit', 'ascii', 'dusk', 'forest', 'cafe']);
+  assert.equal(parseDashboard(null).theme, 'summit');
   for (const theme of ['twilight', 'aurora', 'bloom', 'orbit', 'ink']) {
-    assert.deepEqual(parseDashboard(JSON.stringify({ theme, hints: false })), { ...defaults, theme: 'ascii', hints: false });
+    assert.deepEqual(parseDashboard(JSON.stringify({ theme, hints: false })), { ...defaults, theme: 'summit', hints: false });
   }
   for (const { id } of themes) {
     assert.equal(parseDashboard(JSON.stringify({ theme: id })).theme, id);

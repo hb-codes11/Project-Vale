@@ -42,7 +42,8 @@ export function App() {
     setOrderError(!saveOrder(next));
   }
   const [prefs, setPrefs] = useState(readDashboard);
-  const illustrated = prefs.theme === 'forest' || prefs.theme === 'cafe';
+  const summit = prefs.theme === 'summit';
+  const illustrated = summit || prefs.theme === 'forest' || prefs.theme === 'cafe';
   const [quiet, setQuiet] = useState(false);
   useEffect(() => {
     if (!quiet) return;
@@ -71,9 +72,9 @@ export function App() {
   }
 
   return (
-    <main className="vale-page" data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
+    <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
       <div key={prefs.theme} className="landscape" aria-hidden="true">
-        {illustrated && <div className="atmosphere">
+        {illustrated && !summit && <div className="atmosphere">
           {Array.from({ length: prefs.theme === 'forest' ? 12 : 32 }, (_, i) => (
             <i key={i} style={{
               left: ((i * 37 + 5) % 100) + '%',
