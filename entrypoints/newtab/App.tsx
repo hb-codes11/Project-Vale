@@ -1,4 +1,5 @@
 import { ShortcutImages, useShortcutImages } from '../../hooks/useShortcutImages';
+import { WebSearch } from '../../components/WebSearch';
 import { Notes } from '../../components/Notes';
 import { lazy, Suspense } from 'react';
 import { Navigation, type View } from '../../components/Navigation';
@@ -111,6 +112,7 @@ export function App() {
       ) : (
         <div className="hero">
           {clockPreview}
+          {!quiet && name !== null && <WebSearch />}
           {!quiet && name === null &&
             <section className="daily"><NameForm name={name} save={saveName} /></section>}
         </div>

@@ -10,7 +10,7 @@ export default defineConfig({
   manifest: ({ mode }) => ({
     name: 'Vale — Private New Tab',
     description: 'A calm, customizable new tab for your everyday workspace.',
-    permissions: ['favicon'],
+    permissions: ['favicon', 'search'],
     icons: {
       16: 'icons/16.png',
       32: 'icons/32.png',

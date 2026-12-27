@@ -71,7 +71,7 @@ On **ASCII Horizon** and **Desert Sun**, open **Today’s focus** in the footer 
 
 ## Where your data lives
 
-Vale requests only Chrome’s `favicon` permission. For shortcuts without a bundled logo, Vale asks Chrome for the site icon. If you see your fallback icon, visit the site once and open a fresh tab. Some sites do not provide an icon. Vale requests no host access and uses no analytics. Opening a shortcut takes you to the destination site as usual.
+Vale uses Chrome’s `search` and `favicon` permissions. Enter a query in the Home search bar and press Enter to search with your default engine. Vale does not save web searches. For shortcuts without a bundled logo, Vale asks Chrome for the site icon. If you see your fallback icon, visit the site once and open a fresh tab. Some sites do not provide an icon. Vale requests no host access and uses no analytics. Opening a shortcut takes you to the destination site as usual.
 
 Vale stores data as plain text in the extension’s local storage. Keep passwords and tokens out of Notes. Copy anything important before clearing storage or uninstalling Vale. [Read the privacy policy](PRIVACY.md).
 

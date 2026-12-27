@@ -8,6 +8,7 @@ A calm, customizable new tab for your everyday workspace.
 
 Vale replaces Chrome’s New Tab page with a personal dashboard for your day. See the time, pick up an unfinished task or open a favorite site. You can start without an account and skip the name prompt.
 
+• Search the web with your Chrome default search engine.
 • Add your own HTTPS shortcuts. Type on the dashboard or press / to find one by name or domain. Use Shift and the arrow keys to rearrange the dock.
 • Swipe through shortcuts in Browse or choose a site from the strip.
 • Keep a daily checklist. Finished tasks leave the list at local midnight. Open tasks stay until you finish or remove them.
@@ -22,11 +23,11 @@ Suggested category — Productivity / Workflow & Planning. Language — English.
 
 Single purpose — Replace Chrome’s New Tab page with a local dashboard for accessing user-selected sites and organizing daily tasks and notes.
 
-Permissions — The favicon permission lets Vale display Chrome’s cached icons for user-added shortcuts without packaged logos. No host or optional permissions. The manifest overrides only the new-tab page.
+Permissions — The search permission sends submitted web queries to Chrome’s default search engine. The favicon permission lets Vale display Chrome’s cached icons for user-added shortcuts without packaged logos. No host or optional permissions. The manifest overrides only the new-tab page.
 
 Remote code — None. All executable JavaScript, CSS, WebGL shaders and artwork ship in the extension. Chrome supplies cached site icons.
 
-Data handling — Local-only storage for an optional name, shortcut URLs and labels, preferences, user-authored notes and tasks. No transmission to Vale or analytics providers. Search matches saved shortcuts on the device. Review the dashboard certifications against PRIVACY.md before signing.
+Data handling — Local-only storage for an optional name, shortcut URLs and labels, preferences, user-authored notes and tasks. No transmission to Vale or analytics providers. Shortcut search stays local. Web searches go to the default search provider only on submission. Review the dashboard certifications against PRIVACY.md before signing.
 
 Reviewer instructions — Open a new tab and skip the optional name prompt. Add a task, switch to Notes, type briefly, then open another new tab to confirm persistence. Click the theme name in the lower left to switch backgrounds. No credentials needed.
 

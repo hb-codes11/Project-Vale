@@ -4,7 +4,7 @@ const path = new URL('../.output/chrome-mv3/manifest.json', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(path, 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.chrome_url_overrides?.newtab, 'newtab.html');
-assert.deepEqual(manifest.permissions, ['favicon']);
+assert.deepEqual(manifest.permissions, ['favicon', 'search']);
 assert.equal(manifest.host_permissions?.length ?? 0, 0);
 assert.equal(manifest.optional_permissions?.length ?? 0, 0);
 assert.equal(manifest.optional_host_permissions?.length ?? 0, 0);
@@ -13,7 +13,7 @@ assert.equal(manifest.background, undefined);
 assert.match(manifest.content_security_policy.extension_pages, /connect-src 'none'/);
 assert.match(manifest.content_security_policy.extension_pages, /img-src 'self';/);
 assert.match(manifest.content_security_policy.extension_pages, /script-src 'self'/);
-console.log('Manifest V3, new-tab override, favicon-only permission, and offline CSP verified.');
+console.log('Manifest V3, new-tab override, favicon and search permissions, and offline CSP verified.');
 
 const page = new URL('newtab.html', path);
 const clockFont = fs.readFileSync(new URL('fonts/outfit-latin-700.woff2', page));
