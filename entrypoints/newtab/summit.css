@@ -21,7 +21,7 @@
   animation: none;
 }
 [data-scene="summit"] .landscape-shade { background: #000b; }
-[data-scene="summit"] :is(.identity img, .browse, .shortcut-mark, .editor dialog, .finder dialog) {
+[data-scene="summit"] :is(.identity img, .browse, .shortcut-mark, .finder dialog) {
   filter: grayscale(1);
 }
 [data-scene="summit"] :is(.tile-art, .theme-toggle) { --tint: white; }

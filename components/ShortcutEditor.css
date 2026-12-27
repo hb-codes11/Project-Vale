@@ -1,0 +1,120 @@
+.editor .shortcut-sheet {
+  width: min(420px, 94vw);
+  max-height: 94svh;
+  margin: auto;
+  padding: clamp(18px, 4vw, 26px);
+  border-radius: 28px;
+  color: white;
+  border: 1px solid #ffffff45;
+  background: linear-gradient(145deg, #ffffff1a, #ffffff03 54%), #10101499;
+  backdrop-filter: blur(32px) saturate(145%);
+  box-shadow: inset 0 1px #ffffff26, 0 24px 90px #0006;
+  text-align: left;
+  text-shadow: none;
+  scrollbar-width: thin;
+}
+.shortcut-sheet::backdrop { background: #05050845; backdrop-filter: blur(5px); }
+.shortcut-sheet header { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.shortcut-sheet header div { min-width: 0; }
+.shortcut-sheet h2 { font-size: 22px; font-weight: 620; letter-spacing: -.035em; line-height: 1.25; }
+.shortcut-sheet p { color: #ffffffc9; font-size: 12px; line-height: 1.45; margin-top: 6px; }
+.shortcut-sheet header p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.shortcut-sheet .shortcut-preview {
+  --logo-size: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #ffffff12, var(--tint)), #0005;
+  box-shadow: inset 0 1px 2px #ffffff70, 0 4px 14px #0002;
+}
+.shortcut-sheet header button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: white;
+}
+.shortcut-sheet :is(label,legend) { display: block; color: #fff; font-size: 13px; font-weight: 520; }
+.shortcut-sheet > label, .shortcut-sheet form > label:first-child { margin-bottom: 13px; }
+.shortcut-sheet :is(input:not([type=radio]),select) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font: 400 15px/1.4 -apple-system, system-ui, sans-serif;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #0003;
+  border: 1px solid #ffffff36;
+  color: white;
+}
+.shortcut-sheet option { background: #28282a; }
+.shortcut-sheet input::placeholder { color: #ffffff96; }
+.shortcut-sheet input:not([type=radio]):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.shortcut-sheet fieldset { margin-top: 15px; min-width: 0; }
+.picker-row { margin-top: 6px; display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; }
+.shortcut-sheet .picker-row label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  height: 39px;
+  border-radius: 12px;
+}
+.picker-row input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.picker-row label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.picker-row:not(.swatches) label { background: #ffffff0e; border: 1px solid #ffffff1c; }
+.picker-row img { width: 20px; filter: brightness(0) invert(1); }
+.picker-row:not(.swatches) label:has(:checked) { background: #ffffffe6; border-color: white; }
+.picker-row label:has(:checked) img { filter: brightness(0); }
+.swatches span {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: #101018;
+  box-shadow: inset 0 1px 2px #fff7;
+}
+.swatches input:checked + span { outline: 2px solid white; outline-offset: 3px; }
+.shortcut-sheet .actions { padding-top: 16px; border-top: 1px solid #ffffff24; margin-top: 17px; gap: 4px; }
+.shortcut-sheet .actions button { padding: 0 12px; height: 38px; border-radius: 20px; color: white; }
+.shortcut-sheet .actions button[type=submit] { background: var(--accent); padding-inline: 22px; color: var(--night); }
+.shortcut-sheet button:hover { background-color: #ffffff24; text-decoration: none; }
+.shortcut-sheet p[role=alert] { color: #ffd3ce; }
+@media (max-height: 680px), (max-width: 380px) {
+  .editor .shortcut-sheet { padding: 16px; }
+  .shortcut-sheet header { margin-bottom: 10px; }
+  .shortcut-sheet fieldset { margin-top: 9px; }
+  .shortcut-sheet .actions button { padding-inline: 7px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .editor .shortcut-sheet { background: #222226; }
+}
+
+@media (hover: hover) {
+  .picker-row label:hover { box-shadow: inset 0 0 0 1px #ffffff55; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picker-row label, .shortcut-sheet header button { transition: background-color 150ms, box-shadow 150ms; }
+  .picker-row label:active { transform: scale(.96); }
+}
+@media (max-height: 640px) {
+  .shortcut-sheet :is(input:not([type=radio]),select) { padding-block: 7px; margin-top: 3px; }
+  .shortcut-sheet > label, .shortcut-sheet form > label:first-child { margin-bottom: 7px; }
+  .shortcut-sheet .actions { padding-top: 9px; margin-top: 8px; }
+  .shortcut-sheet .shortcut-preview { width: 40px; height: 40px; border-radius: 12px; }
+  .shortcut-sheet .picker-row { margin-top: 3px; }
+  .shortcut-sheet p { margin-top: 3px; }
+}

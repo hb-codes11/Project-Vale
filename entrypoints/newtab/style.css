@@ -179,16 +179,16 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 23px; 
 
 .hero { justify-content: space-between; gap: 24px; }
 .clock-panel { min-width: 0; overflow-wrap: anywhere; }
-.daily, .editor dialog {
+.daily {
   width: min(390px, 42vw); flex: none; padding: clamp(18px, 2vw, 26px);
   border: 1px solid #d8edff35; border-radius: 20px; background: #0d1c34db;
   color: var(--ice); box-shadow: 0 16px 48px #08132838;
 }
-.daily h1, .daily h2, .editor h2 { font-size: clamp(19px, 1.55vw, 24px); font-weight: 580; letter-spacing: -.035em; margin-bottom: 14px; }
-.name-form label, .editor label { display: block; font-size: 14px; color: var(--mist); }
-.entry, .actions, .choices, .editor, .daily li, .daily li label { display: flex; gap: 10px; align-items: center; }
+.daily h1, .daily h2 { font-size: clamp(19px, 1.55vw, 24px); font-weight: 580; letter-spacing: -.035em; margin-bottom: 14px; }
+.name-form label { display: block; font-size: 14px; color: var(--mist); }
+.entry, .actions, .editor, .daily li, .daily li label { display: flex; gap: 10px; align-items: center; }
 .entry { margin-top: 8px; }
-.entry input, .editor input, .editor select {
+.entry input {
   min-width: 0; width: 100%; border-radius: 10px; border: 1px solid #d8edff42;
   padding: 10px; background: #101e36; color: white; font-size: 15px;
 }
@@ -208,11 +208,6 @@ button { cursor: pointer; }
 .shelf-heading { flex-wrap: wrap; gap: 8px 16px; }
 .key-hint { margin-left: auto; }
 .editor > button:last-of-type { border: 1px solid var(--line); border-radius: 20px; padding-inline: 12px; color: white; background: #101e36a8; }
-.editor dialog { margin: auto; width: min(410px, 94vw); background: #13243f; }
-.editor dialog::backdrop { background: #030c20a8; backdrop-filter: blur(6px); }
-.editor label { margin: 12px 0; flex: 1; min-width: 0; }
-.editor input, .editor select { margin-top: 4px; }
-.editor option { background: #101e36; }
 .actions { justify-content: flex-end; margin-top: 14px; }
 .actions button:first-child:nth-last-child(3) { margin-right: auto; color: #ffbfb7; }
 @media (max-width: 900px) { .key-hint { display: none; } }
@@ -223,7 +218,6 @@ button { cursor: pointer; }
   .daily ul { max-height: 210px; }
 }
 
-.logo-note { color: var(--mist); font-size: 13px; }
 
 .vale-page {
   grid-template-columns: minmax(0,1fr);
