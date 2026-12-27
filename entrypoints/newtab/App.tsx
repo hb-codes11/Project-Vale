@@ -73,6 +73,8 @@ export function App() {
     setUnsaved(!saveDashboard(next));
   }
 
+  const clockPreview = <Clock key={String(quiet)} minimal now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />;
+
   return (
     <ShortcutImages value={resolveImage}>
     <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
@@ -105,14 +107,15 @@ export function App() {
         <Suspense fallback={<p>Loading shortcuts…</p>}>
           <Browse items={items} key={JSON.stringify(items)} />
         </Suspense>
+      ) : settings ? (
+        <Settings preview={clockPreview} profile={<NameForm key={name} name={name ?? ''} save={saveName} />}
+          {...clock} prefs={prefs} update={update} />
       ) : (
-      <div className="hero">
-        <Clock key={String(quiet)} minimal now={now} name={name} military={prefs.military} showGreeting={prefs.greeting} />
-        {!settings && !quiet && name === null &&
-          <section className="daily"><NameForm name={name} save={saveName} /></section>}
-        {settings && <Settings profile={<NameForm key={name} name={name ?? ''} save={saveName} />} {...clock} prefs={prefs} update={update} />}
-      </div>
-
+        <div className="hero">
+          {clockPreview}
+          {!quiet && name === null &&
+            <section className="daily"><NameForm name={name} save={saveName} /></section>}
+        </div>
       )}
       {view === 'Home' && !quiet && <ShortcutShelf hints={prefs.hints} shortcuts={items} commit={commit} />}
       {orderError && <p role="alert">Could not save shortcuts in this browser.</p>}

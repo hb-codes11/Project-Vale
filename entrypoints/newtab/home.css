@@ -16,7 +16,7 @@
   width: 100%;
   min-width: 0;
 }
-[data-view="Home"] .clock-panel {
+:is([data-view="Home"],[data-view="Settings"]) .clock-panel {
   display: grid;
   justify-items: center;
   max-width: 100%;
@@ -25,7 +25,7 @@
   text-align: center;
   text-shadow: var(--clock-shadow);
 }
-[data-view="Home"] .clock-panel .clock-time {
+:is([data-view="Home"],[data-view="Settings"]) .clock-panel .clock-time {
   position: relative;
   grid-row: 2;
   font-size: var(--digits);
@@ -38,8 +38,8 @@
   white-space: nowrap;
   color: inherit;
 }
-[data-view="Home"][data-font="mono"] .clock-time { font-size: calc(var(--digits) * .9); }
-[data-view="Home"] .clock-period {
+:is([data-view="Home"],[data-view="Settings"])[data-font="mono"] .clock-time { font-size: calc(var(--digits) * .9); }
+:is([data-view="Home"],[data-view="Settings"]) .clock-period {
   position: absolute;
   left: 103%;
   bottom: 15%;
@@ -49,7 +49,7 @@
   font-weight: 550;
   color: inherit;
 }
-[data-view="Home"] .clock-date, [data-view="Home"] .clock-greeting {
+:is([data-view="Home"],[data-view="Settings"]) .clock-date, :is([data-view="Home"],[data-view="Settings"]) .clock-greeting {
   color: inherit;
   margin: 0;
   line-height: 1.4;
@@ -57,7 +57,7 @@
   font-size: clamp(15px, 2.2svh, 22px);
   font-weight: 500;
 }
-[data-view="Home"] .clock-greeting {
+:is([data-view="Home"],[data-view="Settings"]) .clock-greeting {
   font-size: clamp(14px, 1.9svh, 19px);
   font-weight: 420;
   max-width: 88vw;
@@ -94,7 +94,6 @@
 #focus .daily { width: min(90vw, 390px); background-color: var(--night); }
 #focus::backdrop { background: #0005; }
 .theme-picker > div { grid-template-columns: repeat(3, minmax(0,1fr)); }
-[data-settings=true] .clock-time { font-size: min(10vw, 16svh); white-space: nowrap; }
 [data-quiet=true] .clock-panel { padding-bottom: 30svh; }
 @media (max-width: 760px) {
   [data-view="Home"] .shelf-heading { padding: 0; }
@@ -105,7 +104,6 @@
   [data-view="Home"] .tile-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   [data-view="Home"] .tile-art { width: 48px; --logo-size: 23px; }
   [data-view="Home"] .bottom-bar { gap: 6px; }
-  [data-settings=true] .clock-time { font-size: 16vw; }
   [data-quiet=true] .clock-panel { padding-bottom: 32svh; }
 }
 
