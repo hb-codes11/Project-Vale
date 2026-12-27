@@ -87,7 +87,7 @@ Vale uses WXT, React, TypeScript and Tailwind CSS. Chrome loads the [new tab ent
 | `npm run check` | Check types, run tests, build for Chrome and verify the manifest and offline assets |
 | `npm run zip` | Package the extension for distribution |
 
-[Architecture and manual testing](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Build history](https://github.com/hb-codes11/Project-Vale/actions/workflows/ci.yml)
+[Code walkthrough](docs/CODE-WALKTHROUGH.md) · [Architecture and manual testing](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Build history](https://github.com/hb-codes11/Project-Vale/actions/workflows/ci.yml)
 
 ## Credits
 
