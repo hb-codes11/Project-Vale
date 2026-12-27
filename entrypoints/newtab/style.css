@@ -43,33 +43,6 @@ button, select, a { -webkit-tap-highlight-color: transparent; }
 }
 .brand { display: flex; gap: 10px; align-items: center; font-weight: 730; font-size: 28px; letter-spacing: -.055em; }
 .brand img { border-radius: 10px; }
-.font-settings { position: relative; }
-.font-picker {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: #14233eaa;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 9px 13px;
-  font-size: 13px;
-  color: var(--mist);
-  backdrop-filter: blur(16px);
-}
-.font-picker select {
-  min-width: 100px;
-  appearance: none;
-  color: var(--ice);
-  background: transparent;
-  cursor: pointer;
-  outline: none;
-  padding: 6px 20px 6px 3px;
-  z-index: 1;
-}
-.font-picker option { color: var(--ice); background: #14233e; }
-.font-picker:focus-within { outline: 2px solid #dbeaff; outline-offset: 3px; }
-.font-chevron { position: absolute; right: 13px; pointer-events: none; }
-.save-error { position: absolute; top: calc(100% + 10px); right: 0; width: 230px; font-size: 12px; background: #172740; padding: 9px; border-radius: 8px; z-index: 10; }
 .hero { display: flex; align-items: center; }
 .clock-panel {
   text-align: left;
@@ -92,9 +65,6 @@ button, select, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 240;
   font-variant-numeric: tabular-nums;
 }
-[data-font="avenir"] .clock-time { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-weight: 300; }
-[data-font="serif"] .clock-time { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.075em; }
-[data-font="mono"] .clock-time { font-family: Menlo, Consolas, monospace; font-size: clamp(54px, min(8vw, 15vh), 128px); font-weight: 400; letter-spacing: -.095em; }
 .clock-period {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 550;
@@ -120,12 +90,8 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 23px; 
   .vale-page { padding: 16px; grid-template-rows: auto minmax(165px, 1fr) auto auto; }
   .clock-panel { padding: 12px 0; }
 
-  .font-picker-label, .key-hint { display: none; }
-  .font-picker { padding: 5px 9px; }
-  .font-picker select { min-width: 85px; }
-  .font-chevron { right: 7px; }
+  .key-hint { display: none; }
   .clock-time { font-size: clamp(52px, 15vw, 82px); }
-  [data-font="mono"] .clock-time { font-size: clamp(42px, 13vw, 68px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
@@ -155,9 +121,6 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 23px; 
   box-shadow: 0 16px 50px #040c203d;
 }
 .preferences h1 { font-size: 26px; font-weight: 600; letter-spacing: -.035em; margin-bottom: 18px; }
-.preferences .font-picker { font-size: 15px; margin-bottom: 8px; }
-.preferences select { margin-left: auto; }
-.preferences .save-error { position: static; width: auto; }
 .preference { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 15px; }
 .preference input { appearance: none; background: #475973; border-radius: 20px; padding: 3px; width: 38px; cursor: pointer; }
 .preference input::before { content: ''; display: block; width: 16px; height: 16px; background: white; border-radius: 50%; }
@@ -168,13 +131,11 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 23px; 
   [data-settings=true] .hero { flex-direction: column; justify-content: center; gap: 10px; }
   .preferences { width: min(100%, 440px); }
   [data-settings=true] .clock-panel { max-width: 440px; }
-  .preferences .font-picker-label { display: inline; }
   .key-hint { display: none; }
 }
 @media (max-width: 420px) {
-  .brand span, .views svg, .preferences .font-picker > svg:first-child { display: none; }
+  .brand span, .views svg { display: none; }
   .views button { padding: 8px 10px; }
-  .preferences .font-picker { font-size: 13px; padding-inline: 6px; }
 }
 
 .hero { justify-content: space-between; gap: 24px; }
@@ -281,7 +242,7 @@ button { cursor: pointer; }
   background: var(--accent); color: var(--night);
 }
 .daily li input { accent-color: var(--accent); }
-.entry input, .font-picker, .preferences select, .workspace textarea { background-color: var(--glass); }
+.entry input, .workspace textarea { background-color: var(--glass); }
 .theme-picker { margin: 0 0 17px; min-width: 0; }
 .theme-picker legend { font-size: 14px; color: var(--mist); margin-bottom: 9px; }
 .theme-picker > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; }
@@ -545,34 +506,6 @@ dialog { overscroll-behavior: contain; }
   .daily { padding: 18px; }
   .clock-panel { padding: 0; }
   .clock-greeting { margin-top: 4px; }
-}
-
-/* Keep native select semantics and style Chrome's popup separately. */
-@supports (appearance: base-select) {
-  .font-picker select, .font-picker select::picker(select) { appearance: base-select; }
-  .preferences .font-picker select { background: transparent; border: 0; font: inherit; }
-  .font-picker select::picker-icon { display: none; }
-  .font-picker select::picker(select) {
-    min-width: 164px;
-    margin-block: 10px;
-    padding: 5px;
-    border: 1px solid #ffffff35;
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--night) 94%, white);
-    box-shadow: 0 14px 34px #0005;
-    color: var(--ice);
-  }
-  .font-picker option {
-    padding: 9px 12px;
-    border-radius: 11px;
-    background: transparent;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .font-picker option::checkmark { order: 1; margin-left: auto; }
-  .font-picker option:is(:hover, :focus-visible) { background: #ffffff1c; }
-  .font-picker option:checked { color: var(--night); background: var(--accent); }
-  .font-picker select:open + .font-chevron { transform: rotate(180deg); }
 }
 
 [data-scene="forest"] {

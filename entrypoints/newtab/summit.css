@@ -36,7 +36,6 @@
 .vale-page[data-scene="summit"][data-view="Home"] {
   --clock-ink: #181818;
   --clock-shadow: none;
-  --clock-weight: 360;
   background: #070707;
 }
 [data-scene="summit"][data-view="Home"] .landscape {

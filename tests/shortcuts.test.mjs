@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeWebsite, nextShortcutIndex, safeShortcutUrl, shortcuts, restoreOrder, swapTiles } from '../lib/shortcuts.ts';
-import { parseClockFont } from '../lib/appearance.ts';
 
 test('every default shortcut has a unique id and a valid HTTPS destination', () => {
   assert.equal(new Set(shortcuts.map(x => x.id)).size, shortcuts.length);
@@ -14,11 +13,6 @@ test('disallow active schemes, insecure protocols, embedded credentials and malf
     'file:///tmp/test', 'https://user:password@example.com', 'not a URL',
     'https://example.com/\n',
   ]) assert.equal(safeShortcutUrl(url), null);
-});
-
-test('validate local clock font values and fall back safely', () => {
-  for (const font of ['system', 'avenir', 'serif', 'mono']) assert.equal(parseClockFont(font), font);
-  for (const invalid of [null, '', 'other', {}, 1]) assert.equal(parseClockFont(invalid), 'system');
 });
 
 test('TV-style keyboard navigation follows grid rows and stops at edges', () => {

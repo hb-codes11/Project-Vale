@@ -31,7 +31,6 @@
   --digits: clamp(50px, 8vw, 90px);
   --clock-ink: white;
   --clock-shadow: 0 1px 10px #0009;
-  --clock-weight: 520;
   display: grid;
   align-items: center;
   background: linear-gradient(#0002,#0005), var(--scene);
@@ -46,7 +45,6 @@
   background: var(--ridge) center bottom / 100% 39% no-repeat, linear-gradient(#e5e5e5,#fff);
   --clock-ink: #151515;
   --clock-shadow: none;
-  --clock-weight: 360;
 }
 .preferences .scene-preview .clock-panel { padding: 0; min-width: 0; }
 [data-scene="summit"] .scene-preview .clock-panel { padding-bottom: min(12%, 5svh); }
@@ -62,11 +60,10 @@
 .preferences .theme-picker button { min-width: 0; }
 .preferences .theme-picker button span { overflow: hidden; }
 .preferences .theme-picker button[aria-pressed=true] span { outline-color: white; }
-.settings-controls .font-picker, .settings-controls .entry input, .workspace textarea {
+.settings-controls .entry input, .workspace textarea {
   background: #0002;
   border: 1px solid #ffffff30;
 }
-.settings-controls .font-picker { padding: 6px 12px; }
 .settings-controls .entry button { border-radius: 12px; }
 .settings-controls .preference:last-child { border: 0; }
 .settings-controls .preference input { height: 22px; }

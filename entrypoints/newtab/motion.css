@@ -17,14 +17,14 @@
   .browse-link span { display: inline-block; animation: enter 240ms var(--settle); }
   .browse-strip button .shortcut-mark, .identity img, .theme-toggle svg,
   .quiet-toggle svg, .daily li input, .preference input::before,
-  .theme-picker button span, .font-chevron {
+  .theme-picker button span {
     transition: transform 210ms var(--settle);
   }
   .browse-strip button[aria-pressed=true] .shortcut-mark { transform: translateY(-3px) scale(1.08); }
   .daily li input:checked { animation: confirm-task 280ms var(--settle); }
   .vale-page button:active { scale: .97; }
   .vale-page button { transition: scale 130ms ease-out, opacity 160ms; }
-  dialog[open], .font-picker select::picker(select) { animation: reveal 190ms var(--settle); }
+  dialog[open] { animation: reveal 190ms var(--settle); }
   dialog[open]::backdrop { animation: scene-in 160ms ease-out; }
   @media (hover: hover) and (pointer: fine) {
     .theme-toggle:hover svg { transform: rotate(-20deg); }

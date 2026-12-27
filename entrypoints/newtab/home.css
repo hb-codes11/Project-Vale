@@ -1,9 +1,17 @@
+/* Use a local Cinemate installation when available. Outfit ships with Vale. */
+@font-face {
+  font-family: "Vale Clock";
+  src: local("Cinemate"), local("Cinemate Regular"), local("Cinemate-Regular"),
+       url("/fonts/outfit-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* One layout for all scenes. Size the clock against both available axes. */
 .vale-page[data-view="Home"] {
-  --digits: clamp(54px, min(26vw, 19svh), 196px);
+  --digits: clamp(54px, min(24vw, 18svh), 196px);
   --clock-ink: white;
   --clock-shadow: 0 2px 20px #0006;
-  --clock-weight: 520;
   gap: clamp(10px, 2svh, 24px);
   padding-block: clamp(12px, 2.5svh, 32px) clamp(10px, 2svh, 24px);
 }
@@ -30,15 +38,15 @@
   grid-row: 2;
   font-size: var(--digits);
   line-height: 1;
-  font-weight: var(--clock-weight);
+  font-family: "Vale Clock", system-ui, sans-serif;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.055em;
-  padding-right: .055em;
+  letter-spacing: -.025em;
+  padding-right: .025em;
   margin: .03em 0;
   white-space: nowrap;
   color: inherit;
 }
-:is([data-view="Home"],[data-view="Settings"])[data-font="mono"] .clock-time { font-size: calc(var(--digits) * .9); }
 :is([data-view="Home"],[data-view="Settings"]) .clock-period {
   position: absolute;
   left: 103%;

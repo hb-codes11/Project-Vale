@@ -1,6 +1,6 @@
 # Privacy in Vale v1
 
-The production extension requests only the `favicon` permission and no host permissions. It requires no account and has no analytics, content scripts or background worker. Code, fonts supplied by the device, graphics and logos work offline.
+The production extension requests only the `favicon` permission and no host permissions. It requires no account and has no analytics, content scripts or background worker. Code, bundled and device fonts, graphics and logos work offline.
 
 Vale uses localStorage in the extension origin for your optional name, clock and theme preferences, shortcut names and URLs, tasks and notes. Values are plain text. Avoid storing passwords, private tokens or sensitive links. Tabs of the same installation share updates. Simultaneous edits can overwrite one another.
 

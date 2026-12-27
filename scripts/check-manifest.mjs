@@ -16,6 +16,9 @@ assert.match(manifest.content_security_policy.extension_pages, /script-src 'self
 console.log('Manifest V3, new-tab override, favicon-only permission, and offline CSP verified.');
 
 const page = new URL('newtab.html', path);
+const clockFont = fs.readFileSync(new URL('fonts/outfit-latin-700.woff2', page));
+assert.equal(clockFont.toString('ascii', 0, 4), 'wOF2');
+assert.ok(fs.existsSync(new URL('fonts/OFL.txt', page)));
 const html = fs.readFileSync(page, 'utf8');
 assert.doesNotMatch(html, /localhost|127\.0\.0\.1|@vite\/client/i);
 assert.match(html, /<script[^>]+src=/);

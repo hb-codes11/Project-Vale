@@ -13,7 +13,6 @@ import { Maximize2, Minimize2, Palette, ShieldCheck } from 'lucide-react';
 import { Clock } from '../../components/Clock';
 import { Settings } from '../../components/Settings';
 import { ShortcutShelf } from '../../components/ShortcutShelf';
-import { useClockFont } from '../../hooks/useClockFont';
 
 const GradientASCII = lazy(() => import('../../components/GradientASCII'));
 const horizonColors = ['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8'];
@@ -28,7 +27,6 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
   const [name, saveName, nameError] = useLocalValue('vale:name:v1', parseName);
-  const clock = useClockFont();
   const [view, select] = useState<View>('Home');
   const settings = view === 'Settings';
   const [items, setItems] = useState(readOrder);
@@ -77,7 +75,7 @@ export function App() {
 
   return (
     <ShortcutImages value={resolveImage}>
-    <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-font={clock.font} data-compact={prefs.compact} data-settings={settings}>
+    <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-compact={prefs.compact} data-settings={settings}>
       <div key={prefs.theme} className="landscape" aria-hidden="true">
         {illustrated && !summit && <div className="atmosphere">
           {Array.from({ length: prefs.theme === 'forest' ? 12 : 32 }, (_, i) => (
@@ -109,7 +107,7 @@ export function App() {
         </Suspense>
       ) : settings ? (
         <Settings preview={clockPreview} profile={<NameForm key={name} name={name ?? ''} save={saveName} />}
-          {...clock} prefs={prefs} update={update} />
+          prefs={prefs} update={update} />
       ) : (
         <div className="hero">
           {clockPreview}

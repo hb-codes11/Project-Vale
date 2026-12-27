@@ -1,8 +1,6 @@
-import { useClockFont } from '../hooks/useClockFont';
 import { themes, type Dashboard } from '../lib/dashboard';
-import { FontPicker } from './FontPicker';
 
-type Props = ReturnType<typeof useClockFont> & {
+type Props = {
   preview: React.ReactNode;
   profile: React.ReactNode;
   prefs: Dashboard;
@@ -16,7 +14,7 @@ const options = [
   ['hints', 'Show keyboard hints'],
 ] as const;
 
-export function Settings({ preview, profile, prefs, update, font, changeFont, saveError }: Props) {
+export function Settings({ preview, profile, prefs, update }: Props) {
   return (
     <section className="preferences" aria-labelledby="settings-heading">
       <h1 id="settings-heading">Settings</h1>
@@ -38,7 +36,6 @@ export function Settings({ preview, profile, prefs, update, font, changeFont, sa
       </div>
       <div className="settings-controls">
         {profile}
-        <FontPicker value={font} onChange={changeFont} saveError={saveError} />
         {options.map(([key, label]) => (
           <label className="preference" key={key}>
             {label}
