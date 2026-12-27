@@ -41,13 +41,13 @@ export function Tasks({ day, expanded = false }: { day: string; expanded?: boole
         const text = String(new FormData(form).get('task')).trim();
         if (!text) return;
         save([...tasks, { id: crypto.randomUUID(), text, completed: null }]);
-        if (filter === 'Done') setFilter('All');
+        if (!tasks.length || filter === 'Done') setFilter('All');
         form.reset();
       }}>
         <input name="task" autoComplete="off" aria-label="New task" maxLength={160} placeholder="Add a task…" required />
         <button aria-label="Add task"><Plus size={18} /></button>
       </form>
-      {expanded && <div className="filters">
+      {expanded && tasks.length > 0 && <div className="filters">
         {['All', 'Open', 'Done'].map(label => (
           <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
             {label}
@@ -73,7 +73,7 @@ export function Tasks({ day, expanded = false }: { day: string; expanded?: boole
         ))}
       </ul>
       {expanded && !visible.length && <p className="empty-list">
-        {filter === 'All' ? 'Add your first task above.' : filter === 'Open' ? 'No open tasks.' : 'No completed tasks yet.'}
+        {!tasks.length ? 'No tasks yet.' : filter === 'Open' ? 'No open tasks.' : 'No completed tasks yet.'}
       </p>}
       {error && <p role="alert">Could not save tasks to this browser.</p>}
     </section>
