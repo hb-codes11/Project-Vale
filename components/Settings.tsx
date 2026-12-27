@@ -1,4 +1,4 @@
-import { themes, type Dashboard } from '../lib/dashboard';
+import { clockStyles, themes, type Dashboard } from '../lib/dashboard';
 
 type Props = {
   preview: React.ReactNode;
@@ -36,6 +36,16 @@ export function Settings({ preview, profile, prefs, update }: Props) {
       </div>
       <div className="settings-controls">
         {profile}
+        <fieldset className="clock-styles">
+          <legend>Clock style</legend>
+          {clockStyles.map(style => (
+            <label key={style} data-clock={style}>
+              <input type="radio" name="clock-style" checked={prefs.clockStyle === style}
+                onChange={() => update({ ...prefs, clockStyle: style })} />
+              <span aria-hidden="true">12</span>{style}
+            </label>
+          ))}
+        </fieldset>
         {options.map(([key, label]) => (
           <label className="preference" key={key}>
             {label}

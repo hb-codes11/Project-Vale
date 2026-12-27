@@ -42,7 +42,7 @@ Keep the build folder in place. To update an unpacked installation, rebuild in t
 
 **Tasks** keeps unfinished work on your list overnight. Completed tasks disappear from view at local midnight. **Notes** gives you one scratchpad that saves as you type.
 
-**Settings** lets you change your greeting, clock size and 12- or 24-hour format.
+**Settings** lets you change your greeting, clock style, size and 12- or 24-hour format.
 
 ## Themes
 
@@ -90,6 +90,6 @@ Vale uses WXT, React, TypeScript and Tailwind CSS. Chrome loads the [new tab ent
 
 ## Credits
 
-The clock uses Cinemate when installed locally. Vale bundles [Outfit Bold](https://github.com/Outfitio/Outfit-Fonts) under the [SIL Open Font License](public/fonts/OFL.txt) for other devices.
+The two clock styles use Cinemate and Anteric when installed locally. Vale bundles [Outfit Bold](public/fonts/OFL.txt) and [Bodoni Moda](public/fonts/bodoni-OFL.txt) respectively as offline alternatives under the SIL Open Font License.
 
 GradientASCII and LiquidDrag are adapted from [React Bits](https://reactbits.dev/) under its [MIT + Commons Clause terms](public/react-bits-license.txt). [Lucide](https://lucide.dev/) supplies the interface icons. Site logos come from [SVGL](https://svgl.app/) and belong to their respective owners. See [third-party notices](public/third-party.txt).

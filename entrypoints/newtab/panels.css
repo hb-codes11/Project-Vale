@@ -98,3 +98,32 @@
 @media (prefers-reduced-transparency: reduce) {
   .vale-page { --panel: var(--night); }
 }
+
+.clock-styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.clock-styles legend { font-size: 14px; color: var(--mist); margin-bottom: 7px; }
+.clock-styles label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 44px;
+  background: #0002;
+  border: 1px solid #ffffff38;
+  border-radius: 13px;
+  font-size: 13px;
+}
+.clock-styles input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.clock-styles span { font: var(--weight) 22px/1 var(--face); }
+.clock-styles label:hover { border-color: var(--accent); }
+.clock-styles label:has(:checked) { background: var(--accent); color: var(--night); }
+.clock-styles label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .clock-styles { margin-bottom: 4px; }
+  .clock-styles label { height: 36px; }
+}

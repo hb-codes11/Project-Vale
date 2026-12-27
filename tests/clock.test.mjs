@@ -63,3 +63,9 @@ test('theme switch visits each scene and wraps around', () => {
   }
   assert.equal(id, defaults.theme);
 });
+
+test('clock styles preserve Anteric and default older or invalid preferences to Cinemate', () => {
+  assert.equal(parseDashboard('{"clockStyle":"Anteric"}').clockStyle, 'Anteric');
+  assert.equal(parseDashboard('{"theme":"forest"}').clockStyle, 'Cinemate');
+  assert.equal(parseDashboard('{"clockStyle":"mono"}').clockStyle, 'Cinemate');
+});

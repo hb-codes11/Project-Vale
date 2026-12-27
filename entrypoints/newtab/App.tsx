@@ -75,7 +75,7 @@ export function App() {
 
   return (
     <ShortcutImages value={resolveImage}>
-    <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-compact={prefs.compact} data-settings={settings}>
+    <main className="vale-page" data-view={view} data-illustrated={illustrated} data-quiet={quiet} data-scene={prefs.theme} data-clock={prefs.clockStyle} data-compact={prefs.compact} data-settings={settings}>
       <div key={prefs.theme} className="landscape" aria-hidden="true">
         {illustrated && !summit && <div className="atmosphere">
           {Array.from({ length: prefs.theme === 'forest' ? 12 : 32 }, (_, i) => (

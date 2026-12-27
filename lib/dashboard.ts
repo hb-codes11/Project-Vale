@@ -12,7 +12,8 @@ export function resolveTheme(value: unknown) {
   return themes.find(theme => theme.id === value) ?? themes[0];
 }
 
-export const defaults = { theme: themes[0].id as Theme, military: false, greeting: true, hints: true, compact: false };
+export const clockStyles = ['Cinemate', 'Anteric'] as const;
+export const defaults = { clockStyle: clockStyles[0] as typeof clockStyles[number], theme: themes[0].id as Theme, military: false, greeting: true, hints: true, compact: false };
 export type Dashboard = typeof defaults;
 export const dashboardKey = 'vale:dashboard:v1';
 
@@ -20,6 +21,7 @@ export function parseDashboard(raw: string | null): Dashboard {
   try {
     const data = JSON.parse(raw ?? 'null');
     return {
+      clockStyle: clockStyles.find(style => style === data?.clockStyle) ?? defaults.clockStyle,
       theme: resolveTheme(data?.theme).id,
       military: data?.military === true,
       greeting: data?.greeting !== false,

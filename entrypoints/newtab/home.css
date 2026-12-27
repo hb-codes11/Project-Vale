@@ -7,6 +7,25 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vale Serif";
+  src: local("Anteric"), local("Anteric Regular"), local("Anteric-Regular"),
+       url("/fonts/bodoni-moda-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+[data-clock="Cinemate"] {
+  --face: "Vale Clock", system-ui, sans-serif;
+  --weight: 700;
+  --tracking: -.025em;
+}
+[data-clock="Anteric"] {
+  --face: "Vale Serif", Georgia, serif;
+  --weight: 400;
+  --tracking: .015em;
+}
+
 /* One layout for all scenes. Size the clock against both available axes. */
 .vale-page[data-view="Home"] {
   --digits: clamp(54px, min(24vw, 18svh), 196px);
@@ -38,11 +57,10 @@
   grid-row: 2;
   font-size: var(--digits);
   line-height: 1;
-  font-family: "Vale Clock", system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--face);
+  font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.025em;
-  padding-right: .025em;
+  letter-spacing: var(--tracking);
   margin: .03em 0;
   white-space: nowrap;
   color: inherit;
