@@ -15,3 +15,7 @@ Submitting the Home search bar passes the query to Chrome’s default search eng
 ## Data use
 
 Vale does not send your dashboard content to the developer, sell it, share it for advertising or use it for profiling. The optional name personalizes greetings. Shortcut search matches names and hosts on this device without keeping a query history. Local data remains until edited, removed, cleared or uninstalled, subject to the task rollover described above. For support, use the developer contact on the extension listing.
+
+## Website and support
+
+GitHub hosts this site and processes requests under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The website has no Vale analytics or tracking cookies. For general questions, use [Vale support](https://github.com/hb-codes11/Project-Vale/issues). Issues are public. Please keep personal information out of reports.

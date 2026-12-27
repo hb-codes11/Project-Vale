@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://hb-codes11.github.io/Project-Vale/">Website</a> ·
   <a href="#try-vale">Install</a> ·
   <a href="#themes">Themes</a> ·
   <a href="#keyboard-controls">Keyboard controls</a> ·

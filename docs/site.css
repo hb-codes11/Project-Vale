@@ -1,0 +1,38 @@
+* { box-sizing:border-box }
+:root { color-scheme:light; font: 17px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; color:#16231f; background:#f6f6f0 }
+body { margin:0 auto; width:min(1160px,91%); padding-bottom:32px }
+header,footer,nav,.brand,.themes { display:flex; align-items:center; gap:clamp(14px,3vw,34px) }
+header,footer { justify-content:space-between; padding:24px 0; font-size:14px; font-weight:500 }
+a { color:inherit; text-underline-offset:4px }
+nav a,.brand,.cta { text-decoration:none }
+nav a:hover { text-decoration:underline }
+.brand { font-size:25px; font-weight:700; letter-spacing:-1px; gap:10px }
+.brand img { width:36px }
+.hero { display:grid; grid-template-columns: .91fr 1.65fr; align-items:center; gap:5%; padding:clamp(36px,9vh,110px) 0 }
+h1,h2,p { margin:0 }
+h1,h2 { font-weight:540; line-height:1.06; letter-spacing:-.053em; text-wrap:balance }
+h1 { font-size:clamp(44px,5.2vw,73px) }
+h1 em { font-family:Georgia,serif; font-weight:400; color:#426452 }
+p { color:#44534c; margin:20px 0; max-width:58ch }
+.cta { display:inline-block; margin-top:7px; padding:12px 22px; border-radius:28px; background:#18372d; color:white; font-weight:540; font-size:15px }
+.cta:hover { background:#305d49 }
+figure { margin:0; min-width:0 }
+figure img { width:100%; aspect-ratio:1.6; display:block; border-radius:clamp(12px,2vw,24px); box-shadow:0 14px 46px #12271d22; background:#182b23 }
+.themes { margin-top:22px; justify-content:center; gap:4px }
+button { font:inherit; font-size:14px; border:0; padding:7px 14px; border-radius:20px; color:inherit; background:none; cursor:pointer }
+button[aria-pressed=true],button:hover { background:#dce6db }
+section,footer { border-top:1px solid #1d3e2e30 }
+section { display:grid; grid-template-columns:1fr 1.6fr; padding:38px 0; gap:5% }
+h2 { font-size:32px }
+section p:first-child { margin:0 }
+article { max-width:710px; margin:6vh auto 70px }
+article h2 { margin-top:36px }
+@media(max-width:850px) {
+  .hero,section { grid-template-columns:1fr; gap:28px }
+  .hero { padding:28px 0 44px }
+  h1 { max-width:16ch }
+  .brand { font-size:21px; gap:6px }
+  .brand img { width:29px }
+  header,footer { font-size:13px; flex-wrap:wrap; padding-block:18px }
+  button { padding:7px 10px; font-size:13px }
+}
